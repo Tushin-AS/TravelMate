@@ -29,7 +29,6 @@
                 </td>
 
                 <td id ="rightregister">
-                    <!-- Form -->
                     <form action="../../Controllers/regController.php" method="post" onsubmit="return validateReg(this);" novalidate>
                         <fieldset>
                             <div id="register11">
@@ -38,15 +37,18 @@
                             <p>Create your account to get started.</p>
                             <label for="first_name">First Name</label>
                             <br>
-                            <input type="text" id="first_name" name="first_name" placeholder="First Name">
+                            <input type="text" id="first_name" name="first_name" placeholder="First Name"
+                                value="<?php echo htmlspecialchars($_SESSION['first_name'] ?? ""); ?>">
                             <br>
                             <label for="last_name">Last Name</label>
                             <br>
-                            <input type="text" id="last_name" name="last_name" placeholder="Last Name">
+                            <input type="text" id="last_name" name="last_name" placeholder="Last Name"
+                                value="<?php echo htmlspecialchars($_SESSION['last_name'] ?? ""); ?>">
                             <br>
                             <label for="user_mail">Email</label>
                             <br>
-                            <input type="email" id="user_mail" name="user_mail" placeholder="Email">
+                            <input type="email" id="user_mail" name="user_mail" placeholder="Email"
+                                value="<?php echo htmlspecialchars($_SESSION['user_mail'] ?? ""); ?>">
                             <br>
                             <label for="user_password">Password</label>
                             <br>
@@ -60,13 +62,20 @@
                             <br>
                             <select name="role" id="role">
                                 <option value="">Select Role</option>
-                                <option value="Staff">Staff</option>
-                                <option value="Traveler">Traveler</option>
+                                <option value="Staff" <?php echo (($_SESSION['role'] ?? "") === "Staff") ? "selected" : ""; ?>>Staff</option>
+                                <option value="Traveler" <?php echo (($_SESSION['role'] ?? "") === "Traveler") ? "selected" : ""; ?>>Traveler</option>
                             </select>
                             <br>
                             <input type="submit" value="Register">
+                            <!-- php error messages -->
+                            <?php
+                                if (!empty($_SESSION['globalErrMsg'])) {
+                                    echo "<p>" . htmlspecialchars($_SESSION['globalErrMsg']) . "</p>";
+                                    unset($_SESSION['globalErrMsg']);
+                                }
+                            ?>
                             <p id="alreadyaccount">Already have an account?</p>
-                            <a href="login_page.html" >Login Here</a>
+                            <a href="login_page.php">Login Here</a>
                             </div>
                         </fieldset>
                     </form>
