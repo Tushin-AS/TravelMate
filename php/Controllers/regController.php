@@ -6,13 +6,12 @@ session_start();
 $_SESSION['globalErrMsg'] = "";
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
-	$first_name = $_POST['first_name'] ?? "";
-	$last_name = $_POST['last_name'] ?? "";
-	$user_mail = $_POST['user_mail'] ?? "";
-	$user_password = $_POST['user_password'] ?? "";
-	$role = $_POST['role'] ?? "";
+	$first_name = $_POST['first_name'];
+	$last_name = $_POST['last_name'];
+	$user_mail = $_POST['user_mail'];
+	$user_password = $_POST['user_password'];
+	$role = $_POST['role'];
 
-	// keep the entered values so the form can be refilled (never the password)
 	$_SESSION['first_name'] = $first_name;
 	$_SESSION['last_name'] = $last_name;
 	$_SESSION['user_mail'] = $user_mail;
