@@ -1,0 +1,79 @@
+/* Add / Edit Package card */
+#packageform > p,
+#packagelist > p {
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Form grid: 3 columns, same fixed-table pattern as #cardstable */
+#formtable {
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 16px 0;
+    margin: 0 -16px;
+    width: calc(100% + 32px);
+
+    td {
+        vertical-align: top;
+        padding: 0;
+    }
+}
+
+/* Inputs (common CSS only styles select, so these match it) */
+#formtable input[type="text"],
+#formtable input[type="number"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1e293b;
+    outline: none;
+}
+
+#formtable input[type="text"]::placeholder,
+#formtable input[type="number"]::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+#formtable input[type="text"]:focus,
+#formtable input[type="number"]:focus {
+    border-color: #0d9488;
+}
+
+/* Save Package button (colour comes from .btnteal in common CSS) */
+#packageform input[type="button"] {
+    margin-top: 4px;
+    padding: 12px 24px;
+}
+
+/* Package list */
+#packagelist .datatable {
+    th:last-child,
+    td:last-child {
+        white-space: nowrap;
+    }
+
+    td:first-child {
+        font-weight: 500;
+    }
+}
+
+/* Edit / Delete links (read-only controls, not separate forms) */
+.actionlink {
+    font-size: 11px;
+    font-weight: 500;
+    color: #0d9488;
+}
+
+.actionlink:hover {
+    text-decoration: underline;
+}
+
+.actionlink.deletelink {
+    color: #ef4444;
+}

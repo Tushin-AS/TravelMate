@@ -1,0 +1,73 @@
+/* Submit Review card */
+#reviewcard {
+    > p {
+        font-size: 13px;
+        margin-bottom: 18px;
+    }
+
+    /* Error text sits beside the label so the fields stay aligned */
+    label {
+        display: inline-block;
+    }
+
+    .error {
+        font-size: 15px;
+        color: #b91c1c;
+        margin-left: 6px;
+    }
+}
+
+/* Textarea (common CSS only styles select, so this matches it) */
+#reviewcard textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1e293b;
+    outline: none;
+    resize: vertical;
+}
+
+#reviewcard textarea::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+#reviewcard textarea:focus {
+    border-color: #0d9488;
+}
+
+/* Full-width navy submit button
+   (common CSS only styles input[type="button"], so the submit needs its own rules) */
+#reviewcard input[type="submit"].btnfull {
+    width: 100%;
+    margin-top: 4px;
+    background-color: #162a45;
+    color: #ffffff;
+    border: 1px solid #162a45;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#reviewcard input[type="submit"].btnfull:hover {
+    background-color: #0f1d33;
+}
+
+/* Result message under the button */
+#reviewmessage {
+    margin: 12px 0 0 0;
+    font-size: 11px;
+    font-weight: 500;
+    text-align: center;
+    color: #047857;
+}
