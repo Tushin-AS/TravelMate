@@ -6,11 +6,12 @@ session_start();
 $_SESSION['globalErrMsg'] = "";
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
-	$user_mail = $_POST['user_mail'] ?? "";
-	$user_password = $_POST['user_password'] ?? "";
+	$user_mail = $_POST['user_mail'];
+	$user_password = $_POST['user_password'];
 	$_SESSION['user_mail'] = $user_mail;
 
 	$isValidUser = creadentialsMatch($user_mail, $user_password);
+	
 	if ($isValidUser) {
 		header("Location: ../Views/dashboard.php");
 	}

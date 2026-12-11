@@ -54,7 +54,7 @@
                                 }
                             ?>
                             <p>Don't have account?</p>
-                            <a id="createaccount" href="registration.html" class="link">Create New Account</a>
+                            <a id="createaccount" href="../../Controllers/regController.php" class="link">Create New Account</a>
                             </div>
                         </fieldset>
                     </form>
