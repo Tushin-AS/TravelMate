@@ -41,18 +41,18 @@
                             <br>
                             <label for="user_password">Password</label>
                             <br>
-                            <input type="password" id="user_password" name="user_password" placeholder="Enter Password" 
-                                value="<?php echo htmlspecialchars($_SESSION['user_password'] ?? ""); ?>">
+                            <input type="password" id="user_password" name="user_password" placeholder="Enter Password">
                             <br>
                             <a id="forgetpass" href="forgetpassword.html" class="link">Forget Password?</a>
                             <br>
                             <input type="submit" value="Log-in">
                             <!-- php error messages -->
                             <?php
-			                    echo isset($_SESSION['globalErrMsg']) ? $_SESSION['globalErrMsg'] : "";
-			                    echo isset($_SESSION['MailErrMsg']) ? $_SESSION['MailErrMsg'] : "";
-			                    echo isset($_SESSION['PasswordErrMsg']) ? $_SESSION['PasswordErrMsg'] : "";
-		                    ?>
+                                if (!empty($_SESSION['globalErrMsg'])) {
+                                    echo "<p>" . htmlspecialchars($_SESSION['globalErrMsg']) . "</p>";
+                                    unset($_SESSION['globalErrMsg']);
+                                }
+                            ?>
                             <p>Don't have account?</p>
                             <a id="createaccount" href="registration.html" class="link">Create New Account</a>
                             </div>
