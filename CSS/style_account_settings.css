@@ -8,66 +8,24 @@
     border-spacing: 16px 0;
     margin: 0 -16px;
     width: calc(100% + 32px);
-
-    > tbody > tr > td {
-        vertical-align: top;
-    }
-
-    fieldset {
-        box-shadow: none;
-        border: 1px solid #f1f5f9;
-        border-radius: 10px;
-        padding: 20px 22px;
-    }
-
-    fieldset > p {
-        font-size: 13px;
-        margin-bottom: 18px;
-    }
 }
 
-#accounttable input[type="text"],
-#accounttable input[type="email"],
-#accounttable input[type="tel"],
-#accounttable input[type="password"] {
-    width: 100%;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background-color: #ffffff;
-    font-size: 12px;
-    font-weight: 500;
-    color: #1e293b;
-    outline: none;
+#accounttable > tbody > tr > td {
+    vertical-align: top;
 }
 
-#accounttable input[type="text"]::placeholder,
-#accounttable input[type="email"]::placeholder,
-#accounttable input[type="tel"]::placeholder,
-#accounttable input[type="password"]::placeholder {
-    color: #94a3b8;
-    font-weight: 400;
+#accounttable fieldset {
+    box-shadow: none;
+    border: 1px solid #f1f5f9;
+    border-radius: 10px;
+    padding: 20px 22px;
 }
 
-#accounttable input[type="text"]:focus,
-#accounttable input[type="email"]:focus,
-#accounttable input[type="tel"]:focus,
-#accounttable input[type="password"]:focus {
-    border-color: #0d9488;
-}
-
-#accounttable input[type="button"].btnfull {
-    width: 100%;
-    margin-top: 4px;
+#accounttable fieldset > p {
+    font-size: 13px;
+    margin-bottom: 18px;
 }
 
 html {
     scroll-behavior: smooth;
-}
-
-.error {
-    color: red;
-    font-size: 15px;
-    margin-bottom: 8px;
 }

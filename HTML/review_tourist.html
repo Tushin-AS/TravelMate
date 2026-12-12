@@ -3,14 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="/CSS/style_common_dash.css">
-        <link rel="stylesheet" href="/CSS/style_review.css">
-        <link rel="icon" type="image/png" href="/Images/visa_logo.svg">
+        <link rel="stylesheet" href="../CSS/style_common_dash.css">
+        <link rel="stylesheet" href="../CSS/style_review.css">
+        <link rel="icon" type="image/svg+xml" href="../Images/visa_logo.svg">
         <title>Reviews</title>
     </head>
 
     <body>
-        <!-- Sidebar -->
         <div id="dashboardoption">
             <div id="brand">
                 <h1 id="logo">T</h1>
@@ -18,11 +17,11 @@
             </div>
 
             <ul id="dashboardlist">
-                <li><a href="#">Dashboard</a></li>
-                <li><a href="#">Search Tours</a></li>
-                <li><a href="booking_page.html">My Bookings</a></li>
-                <li class="active"><a href="review_page.html">Reviews</a></li>
-                <li><a href="account_page.html">Profile</a></li>
+                <li><a href="tourist_dashboard.html">Dashboard</a></li>
+                <li><a href="tourist_dashboard.html#searchcard">Search Tours</a></li>
+                <li><a href="tour_booking.html">My Bookings</a></li>
+                <li class="active"><a href="review_tourist.html">Reviews</a></li>
+                <li><a href="account_settings.html">Profile</a></li>
                 <li><a href="login_page.html">Logout</a></li>
             </ul>
 
@@ -35,7 +34,6 @@
             </div>
         </div>
 
-        <!-- Top header -->
         <div class="header">
             <div id="headertitle">
                 <h4>Overview</h4>
@@ -51,10 +49,9 @@
             </div>
         </div>
 
-        <!-- Main content -->
         <div id="maincontent">
             <table id="layouttable">
-                <!-- Submit Review -->
+            
                 <tr>
                     <td>
                         <fieldset id="reviewcard">
@@ -84,14 +81,34 @@
                                 <textarea id="comment" name="comment" rows="4" placeholder="Write your experience..."></textarea>
 
                                 <input type="submit" class="btnfull" value="Submit Review">
-                                <p id="reviewmessage"></p>
+                                <p id="reviewmessage" class="formmessage"></p>
                             </form>
+                        </fieldset>
+                    </td>
+                </tr>
+                <tr id="reviewlist" hidden>
+                    <td>
+                        <fieldset>
+                            <legend>Your Activity</legend>
+                            <p>My Reviews</p>
+                            <table class="datatable">
+                                <thead>
+                                    <tr>
+                                        <th>Package</th>
+                                        <th>Rating</th>
+                                        <th>Comment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reviewTable"></tbody>
+                            </table>
                         </fieldset>
                     </td>
                 </tr>
             </table>
         </div>
 
-        <script src="/JS/validate_review.js"></script>
+        <script src="../JS/travel_data.js"></script>
+        <script src="../JS/dashboard.js"></script>
+        <script src="../JS/validate_review.js"></script>
     </body>
 </html>

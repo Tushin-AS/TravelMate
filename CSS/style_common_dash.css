@@ -79,28 +79,28 @@ a {
     display: flex;
     flex-direction: column;
     gap: 6px;
+}
 
-    li a {
-        display: block;
-        padding: 12px 16px;
-        border-radius: 8px;
-        font-size: 13px;
-        font-weight: 500;
-        color: #94a3b8;
-        cursor: pointer;
-        transition: background-color 0.2s ease, color 0.2s ease;
-    }
+#dashboardlist li a {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
 
-    li a:hover {
-        background-color: rgba(255, 255, 255, 0.05);
-        color: #ffffff;
-    }
+#dashboardlist li a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
 
-    li.active a {
-        background-color: #17324d;
-        color: #ffffff;
-        font-weight: 600;
-    }
+#dashboardlist li.active a {
+    background-color: #17324d;
+    color: #ffffff;
+    font-weight: 600;
 }
 
 #sidebaruser {
@@ -110,17 +110,17 @@ a {
     gap: 10px;
     padding: 16px 8px 0 8px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
 
-    #sidebarname {
-        font-size: 12px;
-        font-weight: 600;
-        color: #ffffff;
-    }
+#sidebaruser #sidebarname {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+}
 
-    #sidebarstatus {
-        font-size: 10px;
-        color: #64748b;
-    }
+#sidebaruser #sidebarstatus {
+    font-size: 10px;
+    color: #64748b;
 }
 
 /* ---------- 2. Top header ---------- */
@@ -133,38 +133,38 @@ a {
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid #f1f5f9;
+}
 
-    h4 {
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.8px;
-        color: #0d9488;
-        font-weight: 700;
-        margin-bottom: 2px;
-    }
+.header h4 {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #0d9488;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
 
-    h3 {
-        font-size: 22px;
-        font-weight: 500;
-        color: #0f172a;
-    }
+.header h3 {
+    font-size: 22px;
+    font-weight: 500;
+    color: #0f172a;
 }
 
 #headeruser {
     display: flex;
     align-items: center;
     gap: 14px;
+}
 
-    #welcometext {
-        font-size: 9px;
-        color: #94a3b8;
-    }
+#headeruser #welcometext {
+    font-size: 9px;
+    color: #94a3b8;
+}
 
-    #welcomename {
-        font-size: 11px;
-        font-weight: 700;
-        color: #0f172a;
-    }
+#headeruser #welcomename {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f172a;
 }
 
 #notifybtn {
@@ -254,6 +254,13 @@ label {
     margin-bottom: 6px;
 }
 
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+textarea,
 select {
     width: 100%;
     padding: 12px 14px;
@@ -265,15 +272,28 @@ select {
     font-weight: 500;
     color: #1e293b;
     outline: none;
+}
+
+select {
     cursor: pointer;
 }
 
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+input:focus,
+textarea:focus,
 select:focus {
     border-color: #0d9488;
 }
 
 /* Buttons (dark navy by default) */
-input[type="submit"] {
+input[type="submit"],
+#actionbuttons input,
+#addnotebtn {
     background-color: #162a45;
     color: #ffffff;
     border: 1px solid #162a45;
@@ -285,27 +305,59 @@ input[type="submit"] {
     transition: background-color 0.2s ease;
 }
 
-input[type="submit"]:hover {
+input[type="submit"]:hover,
+#actionbuttons input:hover,
+#addnotebtn:hover {
     background-color: #0f1d33;
 }
 
-input[type="submit"].btnteal {
+input[type="submit"].btnteal,
+#actionbuttons .btnteal {
     background-color: #269fb1;
     border-color: #269fb1;
 }
 
-input[type="submit"].btnteal:hover {
+input[type="submit"].btnteal:hover,
+#actionbuttons .btnteal:hover {
     background-color: #1e7a8c;
 }
 
-input[type="submit"].btnlight {
+input[type="submit"].btnlight,
+#actionbuttons .btnlight {
     background-color: #ffffff;
     border-color: #e2e8f0;
     color: #334155;
 }
 
-input[type="submit"].btnlight:hover {
+input[type="submit"].btnlight:hover,
+#actionbuttons .btnlight:hover {
     background-color: #f1f5f9;
+}
+
+input.btnfull {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.error {
+    color: #b91c1c;
+    font-size: 11px;
+}
+
+.error:not(:empty) {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.formmessage {
+    color: #047857;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.formmessage:not(:empty) {
+    margin-top: 12px;
 }
 
 /* Data tables */
@@ -316,25 +368,26 @@ input[type="submit"].btnlight:hover {
     border-collapse: separate;
     border-spacing: 0;
     overflow: hidden;
+}
 
-    th {
-        background-color: #f8fafc;
-        text-align: left;
-        padding: 14px 20px;
-        font-size: 9px;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.6px;
-        color: #64748b;
-    }
+.datatable th {
+    background-color: #f8fafc;
+    text-align: left;
+    padding: 14px 20px;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748b;
+}
 
-    td {
-        text-align: left;
-        padding: 16px 20px;
-        font-size: 11px;
-        color: #1e293b;
-        border-top: 1px solid #f1f5f9;
-    }
+.datatable td {
+    overflow-wrap: anywhere;
+    text-align: left;
+    padding: 16px 20px;
+    font-size: 11px;
+    color: #1e293b;
+    border-top: 1px solid #f1f5f9;
 }
 
 /* Status badges */
@@ -346,7 +399,8 @@ input[type="submit"].btnlight:hover {
     font-weight: 600;
 }
 
-.status.approved {
+.status.approved,
+.status.completed {
     background-color: #d1fae5;
     color: #047857;
 }
@@ -364,11 +418,6 @@ input[type="submit"].btnlight:hover {
 .status.scheduled {
     background-color: #e0f2fe;
     color: #0369a1;
-}
-
-.status.completed {
-    background-color: #d1fae5;
-    color: #047857;
 }
 
 .status.delayed {
@@ -392,43 +441,43 @@ input[type="submit"].btnlight:hover {
     border-radius: 10px;
     border-left: 3px solid #cbd5e1;
     box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
 
-    .staticon {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 32px;
-        height: 32px;
-        margin-right: 10px;
-        border-radius: 8px;
-        font-size: 14px;
-        color: #ffffff;
-        vertical-align: middle;
-    }
+.statcard .staticon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-right: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #ffffff;
+    vertical-align: middle;
+}
 
-    div {
-        display: inline-block;
-        vertical-align: middle;
-    }
+.statcard div {
+    display: inline-block;
+    vertical-align: middle;
+}
 
-    .statlabel {
-        font-size: 10px;
-        color: #64748b;
-    }
+.statcard .statlabel {
+    font-size: 10px;
+    color: #64748b;
+}
 
-    .statnumber {
-        font-size: 22px;
-        font-weight: 700;
-        color: #0f172a;
-    }
+.statcard .statnumber {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+}
 
-    .statarrow {
-        position: absolute;
-        top: 8px;
-        right: 12px;
-        font-size: 10px;
-        color: #cbd5e1;
-    }
+.statcard .statarrow {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 10px;
+    color: #cbd5e1;
 }
 
 .statcard.blue {
@@ -461,4 +510,19 @@ input[type="submit"].btnlight:hover {
 
 .statcard.orange .staticon {
     background-color: #f59e0b;
+}
+.actionlink {
+    font-size: 11px;
+    font-weight: 500;
+    color: #0d9488;
+}
+
+.actionlink:hover {
+    text-decoration: underline;
+}
+
+.statlabel a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }

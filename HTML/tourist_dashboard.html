@@ -1,11 +1,11 @@
-
 <!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="/CSS/style_tourist_dash.css">
-        <link rel="icon" type="image/png" href="/Images/visa_logo.svg">
+        <link rel="stylesheet" href="../CSS/style_common_dash.css">
+        <link rel="stylesheet" href="../CSS/style_tourist_dash.css">
+        <link rel="icon" type="image/svg+xml" href="../Images/visa_logo.svg">
         <title>Tourist Dashboard</title>
     </head>
     <body>
@@ -17,11 +17,11 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="touristdashboard.html">Dashboard</a></li>
-                <li><a href="#">Search Tours</a></li>
+                <li class="active"><a href="tourist_dashboard.html">Dashboard</a></li>
+                <li><a href="#searchcard">Search Tours</a></li>
                 <li><a href="tour_booking.html">My Bookings</a></li>
                 <li><a href="review_tourist.html">Reviews</a></li>
-                <li><a href="#">Profile</a></li>
+                <li><a href="account_settings.html">Profile</a></li>
                 <li><a href="login_page.html">Logout</a></li>
             </ul>
 
@@ -58,7 +58,7 @@
                             <legend>Find Your Next Journey</legend>
                             <p>Search Tours</p>
 
-                            <form method="get" onsubmit="return search(this);" novalidate>
+                            <form method="get" onsubmit="return searchTours(this);" novalidate>
 
                                 <table id="searchtable">
                                     <tr>
@@ -69,16 +69,15 @@
 
                                     <tr>
                                         <td>
-                                            <select name="destination" id="destination">
+                                            <span id="error1" class="error"></span>
+                                            <select name="destination" id="destination" onchange="filterTours()">
                                                 <option value="">Select Destination</option>
-                                                <option value="bali">Bali, Indonesia</option>
-                                                <option value="switzerland">Switzerland</option>
-                                                <option value="thailand">Thailand</option>
                                             </select>
                                         </td>
 
                                         <td>
-                                            <select name="max_budget" id="max_budget">
+                                            <span id="error2" class="error"></span>
+                                            <select name="max_budget" id="max_budget" onchange="filterTours()">
                                                 <option value="">Select Budget</option>
                                                 <option value="500">Under $500</option>
                                                 <option value="800">Under $800</option>
@@ -113,28 +112,7 @@
                                     </tr>
                                 </thead>
 
-                                <tbody>
-                                    <tr>
-                                        <td>Bali Adventure</td>
-                                        <td>Bali, Indonesia</td>
-                                        <td>$499</td>
-                                        <td>5 Days</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Swiss Alps Escape</td>
-                                        <td>Switzerland</td>
-                                        <td>$899</td>
-                                        <td>7 Days</td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>Thailand Explorer</td>
-                                        <td>Thailand</td>
-                                        <td>$699</td>
-                                        <td>4 Days</td>
-                                    </tr>
-                                </tbody>
+                               <tbody id="popularToursTable"></tbody>
                             </table>
                         </fieldset>
                     </td>
@@ -176,6 +154,7 @@
                                         <td>Cancelled</td>
                                         <td>$699</td>
                                     </tr>
+                                </tbody>
                             </table>
                         </fieldset>
                     </td>
@@ -183,7 +162,9 @@
             </table>
         </div>
 
-        <script src="/JS/validate_tourist_dash.js"></script>
+        <script src="../JS/travel_data.js"></script>
+        <script src="../JS/dashboard.js"></script>
+        <script src="../JS/validate_tourist_dash.js"></script>
 
     </body>
 </html>

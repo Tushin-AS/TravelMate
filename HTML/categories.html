@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/CSS/style_common_dash.css">
-    <link rel="stylesheet" href="/CSS/style_categories.css">
-    <link rel="icon" type="image/png" href="/Images/visa_logo.svg">
+    <link rel="stylesheet" href="../CSS/style_common_dash.css">
+    <link rel="stylesheet" href="../CSS/style_categories.css">
+    <link rel="icon" type="image/svg+xml" href="../Images/visa_logo.svg">
     <title>Categories &amp; Destinations</title>
 </head>
 
 <body>
-    <!-- Sidebar -->
+
     <div id="dashboardoption">
         <div id="brand">
             <h1 id="logo">T</h1>
@@ -20,11 +20,9 @@
 
         <ul id="dashboardlist">
             <li><a href="admin_page.html">Dashboard</a></li>
-            <li><a href="admin_page.html#userstatus">Users</a></li>
-            <li class="active"><a href="category_page.html">Categories</a></li>
-            <li><a href="#destinationform">Destinations</a></li>
-            <li><a href="#">Analytics</a></li>
-            <li><a href="account_page.html">Profile</a></li>
+            <li class="active"><a href="categories.html">Categories</a></li>
+            <li><a href="admin_page.html#performance">Analytics</a></li>
+            <li><a href="account_settings.html?role=admin">Profile</a></li>
             <li><a href="login_page.html">Logout</a></li>
         </ul>
 
@@ -37,7 +35,6 @@
         </div>
     </div>
 
-    <!-- Top header -->
     <div class="header">
         <div id="headertitle">
             <h4>Overview</h4>
@@ -53,15 +50,13 @@
         </div>
     </div>
 
-    <!-- Main content -->
     <div id="maincontent">
         <table id="layouttable">
-            <!-- Row 1: Add / Edit forms -->
             <tr>
                 <td>
                     <table class="twocol">
                         <tr>
-                            <!-- Add / Edit Category -->
+                        
                             <td>
                                 <fieldset id="categoryform">
                                     <legend>Travel Classification</legend>
@@ -78,7 +73,6 @@
                                 </fieldset>
                             </td>
 
-                            <!-- Add / Edit Destination -->
                             <td>
                                 <fieldset id="destinationform">
                                     <legend>Travel Locations</legend>
@@ -103,63 +97,40 @@
                 </td>
             </tr>
 
-            <!-- Row 2: Lists -->
             <tr>
                 <td>
                     <table class="twocol">
                         <tr>
-                            <!-- Category List -->
+
                             <td>
                                 <fieldset id="categorylist">
                                     <legend>Existing Categories</legend>
                                     <p>Category List</p>
                                     <table class="datatable">
-                                        <tr>
-                                            <th>Category</th>
-                                            <th>Action</th>
-                                        </tr>
-                                        <tr>
-                                            <td>Adventure</td>
-                                            <td><a href="#" class="actionlink">Edit</a></td>
-                                        </tr>
-                                        <tr>
-                                            <td>Eco-Tour</td>
-                                            <td><a href="#" class="actionlink">Edit</a></td>
-                                        </tr>
-                                        <tr>
-                                            <td>City Tour</td>
-                                            <td><a href="#" class="actionlink">Edit</a></td>
-                                        </tr>
+                                        <thead>
+                                            <tr>
+                                                <th>Category</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="categoryTable"></tbody>
                                     </table>
                                 </fieldset>
                             </td>
 
-                            <!-- Destination List -->
                             <td>
                                 <fieldset id="destinationlist">
                                     <legend>Existing Destinations</legend>
                                     <p>Destination List</p>
                                     <table class="datatable">
-                                        <tr>
-                                            <th>Destination</th>
-                                            <th>Country</th>
-                                            <th>Action</th>
-                                        </tr>
-                                        <tr>
-                                            <td>Bali</td>
-                                            <td>Indonesia</td>
-                                            <td><a href="#" class="actionlink">Edit</a></td>
-                                        </tr>
-                                        <tr>
-                                            <td>Swiss Alps</td>
-                                            <td>Switzerland</td>
-                                            <td><a href="#" class="actionlink">Edit</a></td>
-                                        </tr>
-                                        <tr>
-                                            <td>Phuket</td>
-                                            <td>Thailand</td>
-                                            <td><a href="#" class="actionlink">Edit</a></td>
-                                        </tr>
+                                        <thead>
+                                            <tr>
+                                                <th>Destination</th>
+                                                <th>Country</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="destinationTable"></tbody>
                                     </table>
                                 </fieldset>
                             </td>
@@ -170,7 +141,9 @@
         </table>
     </div>
 
-    <script src="/JS/validate_categories.js"></script>
+    <script src="../JS/travel_data.js"></script>
+    <script src="../JS/dashboard.js"></script>
+    <script src="../JS/validate_categories.js"></script>
 </body>
 
 </html>

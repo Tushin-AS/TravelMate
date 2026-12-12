@@ -1,54 +1,152 @@
+let roleName = "Tourist";
+let initial = "T";
+let profileItem = document.getElementById("profileItem");
+
+function addProfileLink(title, page) {
+    let item = document.createElement("li");
+    let link = document.createElement("a");
+
+    link.href = page;
+    link.textContent = title;
+
+    item.appendChild(link);
+    profileItem.before(item);
+}
+
+if (role === "admin") {
+    roleName = "Admin";
+    initial = "A";
+
+    addProfileLink("Dashboard", "admin_page.html");
+    addProfileLink("Categories", "categories.html");
+    addProfileLink("Analytics", "admin_page.html#performance");
+}
+
+else if (role === "manager") {
+    roleName = "Agency Manager";
+    initial = "M";
+
+    addProfileLink("Dashboard", "manager_dashboard.html");
+    addProfileLink("Manage Packages", "manage_package.html");
+    addProfileLink("Bookings", "manager_dashboard.html#recentbookings");
+    addProfileLink("Assign Guide", "tourguide_dashboard.html?from=manager#assignedschedule");
+    addProfileLink("Reports", "manager_dashboard.html#statstable");
+}
+
+else if (role === "guide") {
+    roleName = "Tour Guide";
+    initial = "G";
+
+    addProfileLink("Dashboard", "tourguide_dashboard.html");
+    addProfileLink("My Schedule", "tourguide_dashboard.html#assignedschedule");
+    addProfileLink("Upload Status", "tourguide_dashboard.html#managetrip");
+    addProfileLink("Guidelines", "tourguide_dashboard.html#guidelines");
+}
+
+else {
+    addProfileLink("Dashboard", "tourist_dashboard.html");
+    addProfileLink("Search Tours", "tourist_dashboard.html#searchcard");
+    addProfileLink("My Bookings", "tour_booking.html");
+    addProfileLink("Reviews", "review_tourist.html");
+}
+
+document.getElementById("profileLink").href = location.href;
+
+document.getElementById("sidebarname").textContent = roleName;
+document.getElementById("headerAvatar").textContent = initial;
+document.getElementById("sidebarAvatar").textContent = initial;
+
+//saved information
+let email = getValue(profileKey + "_email");
+let phone = getValue(profileKey + "_phone");
+
+//Check empty values
+if (!profileName) {
+    profileName = "";
+}
+
+if (!email) {
+    email = userEmail;
+}
+
+if (!phone) {
+    phone = "";
+}
+
+//Display profile information
+document.getElementById("full_name").value = profileName;
+document.getElementById("user_mail").value = email;
+document.getElementById("phone").value = phone;
+
+//Welcome message
+if (profileName == "") {
+    document.getElementById("welcomename").textContent = "Hi, " + roleName;
+} else {
+    document.getElementById("welcomename").textContent = "Hi, " + profileName;
+}
+
+
+//Update Profile Validation
 function updateProfile(form) {
-    const full_name = form.full_name.value;
-    const mail = form.user_mail.value;
-    const phone = form.phone.value;
+
+    const full_name = form.full_name.value.trim();
+    const mail = form.user_mail.value.trim().toLowerCase();
+    const phone = form.phone.value.trim();
 
     const error1 = document.getElementById("error1");
     const error2 = document.getElementById("error2");
     const error3 = document.getElementById("error3");
 
-    error1.innerHTML = "";
-    error2.innerHTML = "";
-    error3.innerHTML = "";
+    document.getElementById("profilemessage").textContent = "";
+
+    error1.textContent = "";
+    error2.textContent = "";
+    error3.textContent = "";
 
     let isValid = true;
-    const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
 
-    // Check Name
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
     if (full_name === "") {
-        error1.innerHTML = "Full name is required.";
+        error1.textContent = "Full name is required.";
         isValid = false;
     } else if (full_name.length < 3) {
-        error1.innerHTML = "Full name must be at least 3 characters long.";
+        error1.textContent = "Full name must be at least 3 characters long.";
         isValid = false;
-    } else if (!/^[a-zA-Z]+$/.test(full_name)) {
-        error1.innerHTML = "Full name can only contain letters.";
+    } else if (!/^[a-zA-Z]+([ -][a-zA-Z]+)*$/.test(full_name)) {
+        error1.textContent = "Use letters, spaces and hyphens only.";
         isValid = false;
     }
 
-    // Check Mail
     if (mail === "") {
-        error2.innerHTML = "Email is required.";
+        error2.textContent = "Email is required.";
         isValid = false;
     } else if (!regex.test(mail)) {
-        error2.innerHTML = "Please enter a valid email address.";
+        error2.textContent = "Please enter a valid email address.";
         isValid = false;
     }
 
-    // Check Phone
-    if (phone !== "") {
-        error3.innerHTML = "Please enter a phone number.";
-        isValid = false;
-    } else if(!/^\d{11}$/.test(phone)) {
-        error3.innerHTML = "Please enter a valid 11-digit phone number.";
+    if (phone !== "" && !/^\d{11}$/.test(phone)) {
+        error3.textContent = "Please enter a valid 11-digit phone number.";
         isValid = false;
     }
 
-    return isValid;
+    // Update Profile
+    if (isValid) {
 
+        saveValue(profileKey + "_name", full_name);
+        saveValue(profileKey + "_email", mail);
+        saveValue(profileKey + "_phone", phone);
+
+        document.getElementById("welcomename").textContent = "Hi, " + full_name;
+        document.getElementById("profilemessage").textContent = "Profile updated.";
+    }
+
+    return false;
 }
 
 function updatePassword(form) {
+
     const current_password = form.current_password.value;
     const new_password = form.new_password.value;
     const confirm_password = form.confirm_password.value;
@@ -57,26 +155,26 @@ function updatePassword(form) {
     const error5 = document.getElementById("error5");
     const error6 = document.getElementById("error6");
 
-    error4.innerHTML = "";
-    error5.innerHTML = "";
-    error6.innerHTML = "";
+    document.getElementById("passwordmessage").textContent = "";
+
+    error4.textContent = "";
+    error5.textContent = "";
+    error6.textContent = "";
 
     let isValid = true;
 
-    // Check Current Password
     if (current_password === "") {
         error4.innerHTML = "Current password is required.";
         isValid = false;
-    } 
+    }
 
-    // Check New Password
     if (new_password === "") {
         error5.innerHTML = "New password is required.";
         isValid = false;
     } else if (new_password.length < 8) {
         error5.innerHTML = "New password must be at least 8 characters long.";
         isValid = false;
-    } else if (new_password != new_password.trim()) {
+    } else if (/\s/.test(new_password)) {
         error5.innerHTML = "New password cannot have spaces.";
         isValid = false;
     } else if (!/^[\x20-\x7E\u00A0-\uFFFF]+$/.test(new_password)) {
@@ -85,31 +183,34 @@ function updatePassword(form) {
     } else if (new_password === current_password) {
         error5.innerHTML = "New password cannot be the same as the current password.";
         isValid = false;
-    } else if (new_password) {
+    } else {
+
         const uppercaseRegex = /[A-Z]/;
         const lowercaseRegex = /[a-z]/;
-        const digitRegex = /\d/;
+        const digitRegex = /[0-9]/;
         const specialCharRegex = /[!@#$%^&*(),.?":{}|<>]/;
 
         if (!uppercaseRegex.test(new_password)) {
             error5.innerHTML = "New password must contain at least one uppercase letter.";
             isValid = false;
         }
+
         if (!lowercaseRegex.test(new_password)) {
             error5.innerHTML = "New password must contain at least one lowercase letter.";
             isValid = false;
         }
+
         if (!digitRegex.test(new_password)) {
             error5.innerHTML = "New password must contain at least one digit.";
             isValid = false;
         }
+
         if (!specialCharRegex.test(new_password)) {
             error5.innerHTML = "New password must contain at least one special character.";
             isValid = false;
         }
     }
 
-    // Check Confirm Password
     if (confirm_password === "") {
         error6.innerHTML = "Confirm password is required.";
         isValid = false;
@@ -118,5 +219,12 @@ function updatePassword(form) {
         isValid = false;
     }
 
-    return isValid;
+    if (isValid) {
+        document.getElementById("passwordmessage").textContent =
+            "Password validated. This demo does not save passwords.";
+
+        form.reset();
+    }
+
+    return false;
 }

@@ -1,38 +1,4 @@
-/* Book a Tour card */
-#bookcard {
-    > p {
-        font-size: 13px;
-        margin-bottom: 18px;
-    }
-}
-
-/* Inputs (common CSS only styles select, so these match it) */
-#bookcard input[type="date"],
-#bookcard input[type="number"] {
-    width: 100%;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background-color: #ffffff;
-    font-size: 12px;
-    font-weight: 500;
-    color: #1e293b;
-    outline: none;
-}
-
-#bookcard input[type="number"]::placeholder {
-    color: #94a3b8;
-    font-weight: 400;
-}
-
-#bookcard input[type="date"]:focus,
-#bookcard input[type="number"]:focus {
-    border-color: #0d9488;
-}
-
-/* Full-width navy button (colour comes from input[type="button"] in common CSS) */
-#bookcard input[type="button"].btnfull {
-    width: 100%;
-    margin-top: 4px;
+#bookcard > p {
+    font-size: 13px;
+    margin-bottom: 18px;
 }
