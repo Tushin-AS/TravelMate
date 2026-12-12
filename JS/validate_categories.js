@@ -1,79 +1,139 @@
+let editCategoryIndex = -1;
+let editDestinationIndex = -1;
+
+function showCategories() {
+    let table = document.getElementById("categoryTable");
+    table.innerHTML = "";
+    for (let i = 0; i < categories.length; i++) {
+        let row = addRow(table, [categories[i]]);
+        addLink(row.insertCell(), "Edit", function () {
+            editCategoryIndex = i;
+            let field = document.getElementById("category_name");
+            field.value = categories[i];
+            field.focus();
+            document.getElementById("error1").textContent = "";
+            document.getElementById("categorymessage").textContent = "";
+        });
+    }
+}
+
+function showDestinationList() {
+    let table = document.getElementById("destinationTable");
+    table.innerHTML = "";
+    for (let i = 0; i < destinations.length; i++) {
+        let place = destinations[i];
+        let row = addRow(table, [place.name, place.country]);
+        addLink(row.insertCell(), "Edit", function () {
+            editDestinationIndex = i;
+            document.getElementById("destination_name").value = place.name;
+            document.getElementById("country").value = place.country;
+            document.getElementById("destination_name").focus();
+            document.getElementById("error2").textContent = "";
+            document.getElementById("error3").textContent = "";
+            document.getElementById("destinationmessage").textContent = "";
+        });
+    }
+}
+
 function checkCategory(form) {
-    const category_name = form.category_name.value.trim();
+    let name = form.category_name.value.trim();
+    let error = document.getElementById("error1");
+    let message = document.getElementById("categorymessage");
+    error.textContent = "";
+    message.textContent = "";
 
-    const error1 = document.getElementById("error1");
-    const categorymessage = document.getElementById("categorymessage");
-
-    // Clear old messages on every submit
-    error1.innerHTML = "";
-    categorymessage.innerHTML = "";
-
-    let isValid = true;
-
-    // Check Category Name
-    if (category_name === "") {
-        error1.innerHTML = "Category name is required.";
-        isValid = false;
-    } else if (category_name.length < 3) {
-        error1.innerHTML = "Category name must be at least 3 characters long.";
-        isValid = false;
-    } else if (!/^[a-zA-Z\s-]+$/.test(category_name)) {
-        error1.innerHTML = "Category name can only contain letters, spaces and hyphens.";
-        isValid = false;
+    if (name === "") {
+        error.textContent = "Category name is required.";
+    } else if (name.length < 3) {
+        error.textContent = "Category name must be at least 3 characters long.";
+    } else if (!/^[a-zA-Z][a-zA-Z -]*$/.test(name)) {
+        error.textContent = "Use letters, spaces and hyphens only.";
     }
 
-    // Sample data only: show a message and stay on the page
-    if (isValid) {
-        categorymessage.innerHTML = "Category saved (sample data only).";
-        form.reset();
+    for (let i = 0; i < categories.length; i++) {
+        if (i !== editCategoryIndex && categories[i].toLowerCase() === name.toLowerCase()) {
+            error.textContent = "This category already exists.";
+        }
+    }
+    if (error.textContent !== "") {
+        return false;
     }
 
+    if (editCategoryIndex === -1) {
+        categories.push(name);
+        message.textContent = "Category saved.";
+    } else {
+        categories[editCategoryIndex] = name;
+        message.textContent = "Category updated.";
+        editCategoryIndex = -1;
+    }
+    saveValue("categoryCount", categories.length);
+    for (let i = 0; i < categories.length; i++) {
+        saveValue("category" + i, categories[i]);
+    }
+    showCategories();
+    form.reset();
     return false;
 }
 
 function checkDestination(form) {
-    const destination_name = form.destination_name.value.trim();
-    const country = form.country.value.trim();
+    let name = form.destination_name.value.trim();
+    let country = form.country.value.trim();
+    let error2 = document.getElementById("error2");
+    let error3 = document.getElementById("error3");
+    let message = document.getElementById("destinationmessage");
+    error2.textContent = "";
+    error3.textContent = "";
+    message.textContent = "";
 
-    const error2 = document.getElementById("error2");
-    const error3 = document.getElementById("error3");
-    const destinationmessage = document.getElementById("destinationmessage");
-
-    // Clear old messages on every submit
-    [error2, error3].forEach(e => e.innerHTML = "");
-    destinationmessage.innerHTML = "";
-
-    let isValid = true;
-
-    // Check Destination Name
-    if (destination_name === "") {
-        error2.innerHTML = "Destination name is required.";
-        isValid = false;
-    } else if (destination_name.length < 3) {
-        error2.innerHTML = "Destination name must be at least 3 characters long.";
-        isValid = false;
-    } else if (!/^[a-zA-Z\s-]+$/.test(destination_name)) {
-        error2.innerHTML = "Destination name can only contain letters, spaces and hyphens.";
-        isValid = false;
+    if (name === "") {
+        error2.textContent = "Destination name is required.";
+    } else if (name.length < 3) {
+        error2.textContent = "Destination name must be at least 3 characters long.";
+    } else if (!/^[a-zA-Z][a-zA-Z .'-]*$/.test(name)) {
+        error2.textContent = "Please enter a valid destination name.";
     }
 
-    // Check Country
     if (country === "") {
-        error3.innerHTML = "Country is required.";
-        isValid = false;
+        error3.textContent = "Country is required.";
     } else if (country.length < 3) {
-        error3.innerHTML = "Country must be at least 3 characters long.";
-        isValid = false;
-    } else if (!/^[a-zA-Z\s]+$/.test(country)) {
-        error3.innerHTML = "Country can only contain letters and spaces.";
-        isValid = false;
+        error3.textContent = "Country must be at least 3 characters long.";
+    } else if (!/^[a-zA-Z][a-zA-Z .'-]*$/.test(country)) {
+        error3.textContent = "Please enter a valid country name.";
     }
 
-    // Sample data only: show a message and stay on the page
-    if (isValid) {
-        destinationmessage.innerHTML = "Destination saved (sample data only).";
-        form.reset();
+    for (let i = 0; i < destinations.length; i++) {
+        let place = destinations[i];
+        if (i !== editDestinationIndex && name.toLowerCase() === place.name.toLowerCase()
+            && country.toLowerCase() === place.country.toLowerCase()) {
+            error2.textContent = "This destination already exists.";
+        }
+    }
+    if (error2.textContent !== "" || error3.textContent !== "") {
+        return false;
     }
 
+    let label = name + ", " + country;
+    if (editDestinationIndex === -1) {
+        destinations.push({name: name, country: country, label: label, value: label});
+        message.textContent = "Destination saved.";
+    } else {
+        destinations[editDestinationIndex] = {name: name, country: country, label: label, value: label};
+        message.textContent = "Destination updated.";
+        editDestinationIndex = -1;
+    }
+    saveValue("destinationCount", destinations.length);
+    for (let i = 0; i < destinations.length; i++) {
+        let key = "destination" + i;
+        saveValue(key + "Name", destinations[i].name);
+        saveValue(key + "Country", destinations[i].country);
+        saveValue(key + "Label", destinations[i].label);
+        saveValue(key + "Value", destinations[i].value);
+    }
+    showDestinationList();
+    form.reset();
     return false;
 }
+
+showCategories();
+showDestinationList();

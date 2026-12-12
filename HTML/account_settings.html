@@ -3,14 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="/CSS/style_common_dash.css">
-        <link rel="stylesheet" href="/CSS/style_account_settings.css">
-        <link rel="icon" type="image/png" href="/Images/visa_logo.svg">
+        <link rel="stylesheet" href="../CSS/style_common_dash.css">
+        <link rel="stylesheet" href="../CSS/style_account_settings.css">
+        <link rel="icon" type="image/svg+xml" href="../Images/visa_logo.svg">
         <title>Account Settings</title>
     </head>
 
     <body>
-        <!-- Sidebar -->
         <div id="dashboardoption">
             <div id="brand">
                 <h1 id="logo">T</h1>
@@ -18,16 +17,12 @@
             </div>
 
             <ul id="dashboardlist">
-                <li><a href="dashboard.html">Dashboard</a></li>
-                <li><a href="#">Search Tours</a></li>
-                <li><a href="tour_booking.html">My Bookings</a></li>
-                <li><a href="review_tourist.html">Reviews</a></li>
-                <li class="active"><a href="account_page.html">Profile</a></li>
-                <li><a href="login.html">Logout</a></li>
+                <li class="active" id="profileItem"><a id="profileLink" href="account_settings.html">Profile</a></li>
+                <li><a href="login_page.html">Logout</a></li>
             </ul>
-            
+
             <div id="sidebaruser">
-                <span class="avatar">T</span>
+                <span class="avatar" id="sidebarAvatar">T</span>
                 <div>
                     <p id="sidebarname">Tourist</p>
                     <p id="sidebarstatus">Online</p>
@@ -35,7 +30,6 @@
             </div>
         </div>
 
-        <!-- Top header -->
         <div class="header">
             <div id="headertitle">
                 <h4>Overview</h4>
@@ -43,7 +37,7 @@
             </div>
             <div id="headeruser">
                 <input type="button" id="notifybtn" value="&#9776;" title="Notifications">
-                <span class="avatar">T</span>
+                <span class="avatar" id="headerAvatar">T</span>
                 <div>
                     <p id="welcometext">Welcome back</p>
                     <p id="welcomename">Hi, Tourist</p>
@@ -51,7 +45,6 @@
             </div>
         </div>
 
-        <!-- Main content -->
         <div id="maincontent">
             <table id="layouttable">
                 <tr>
@@ -62,7 +55,7 @@
 
                             <table id="accounttable">
                                 <tr>
-                                    <!-- Personal Information -->
+        
                                     <td>
                                         <fieldset id="personalinfo">
                                             <legend>Personal Information</legend>
@@ -81,11 +74,12 @@
                                                 <input type="tel" id="phone" name="phone" placeholder="Enter phone number">
 
                                                 <input type="submit" value="Update Profile">
+                                                <p class="formmessage" id="profilemessage"></p>
                                             </form>
                                         </fieldset>
                                     </td>
 
-                                    <!-- Account Security -->
+                            
                                     <td>
                                         <fieldset id="changepassword">
                                             <legend>Account Security</legend>
@@ -104,6 +98,7 @@
                                                 <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm new password">
 
                                                 <input type="submit" value="Update Password">
+                                                <p class="formmessage" id="passwordmessage"></p>
                                             </form>
                                         </fieldset>
                                     </td>
@@ -114,6 +109,8 @@
                 </tr>
             </table>
         </div>
-        <script src="/JS/update_profile.js"></script>
+        <script src="../JS/travel_data.js"></script>
+        <script src="../JS/dashboard.js"></script>
+        <script src="../JS/update_profile.js"></script>
     </body>
 </html>

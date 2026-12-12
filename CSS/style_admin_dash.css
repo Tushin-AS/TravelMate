@@ -14,57 +14,57 @@
     border-spacing: 16px 0;
     margin: 0 -16px;
     width: calc(100% + 32px);
+}
 
-    > tbody > tr > td {
-        vertical-align: top;
-    }
+#cardstable > tbody > tr > td {
+    vertical-align: top;
+}
 
-    fieldset {
-        min-height: 270px;
-    }
+#cardstable fieldset {
+    min-height: 270px;
 }
 
 /* Bookings Overview */
 #performancetable {
     width: 100%;
     border-collapse: collapse;
+}
 
-    td {
-        padding: 10px 0;
-        font-size: 11px;
-        color: #475569;
-        border-bottom: 1px solid #f1f5f9;
-    }
+#performancetable td {
+    padding: 10px 0;
+    font-size: 11px;
+    color: #475569;
+    border-bottom: 1px solid #f1f5f9;
+}
 
-    td:last-child {
-        text-align: right;
-        font-weight: 700;
-        color: #0f172a;
-    }
+#performancetable td:last-child {
+    text-align: right;
+    font-weight: 700;
+    color: #0f172a;
+}
 
-    tr:last-child td {
-        border-bottom: none;
-    }
+#performancetable tr:last-child td {
+    border-bottom: none;
 }
 
 /* Top Destinations */
 #toplist {
     padding-left: 16px;
+}
 
-    li {
-        font-size: 11px;
-        font-weight: 500;
-        color: #1e293b;
-        margin-bottom: 14px;
-    }
+#toplist li {
+    font-size: 11px;
+    font-weight: 500;
+    color: #1e293b;
+    margin-bottom: 14px;
+}
 
-    span {
-        display: block;
-        font-size: 9px;
-        font-weight: 400;
-        color: #94a3b8;
-        margin-top: 2px;
-    }
+#toplist span {
+    display: block;
+    font-size: 9px;
+    font-weight: 400;
+    color: #94a3b8;
+    margin-top: 2px;
 }
 
 /* Bookings by Status (donut drawn with CSS only) */
@@ -75,48 +75,48 @@
     margin: 0 auto 16px auto;
     border-radius: 50%;
     background: conic-gradient(#3b82f6 0 17%, #f97316 17% 47%, #10b981 47% 100%);
+}
 
-    span {
-        position: absolute;
-        inset: 18px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background-color: #ffffff;
-        border-radius: 50%;
-        font-size: 18px;
-        font-weight: 700;
-        color: #0f172a;
-    }
+#donut span {
+    position: absolute;
+    inset: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
 }
 
 #legend {
     list-style: none;
+}
 
-    li {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 10px;
-        color: #475569;
-        padding: 3px 0;
-    }
+#legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    color: #475569;
+    padding: 3px 0;
+}
 
-    .dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-    }
+#legend .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
 
-    .pendingdot {
-        background-color: #3b82f6;
-    }
+#legend .pendingdot {
+    background-color: #3b82f6;
+}
 
-    .approveddot {
-        background-color: #f97316;
-    }
+#legend .approveddot {
+    background-color: #f97316;
+}
 
-    .completeddot {
-        background-color: #10b981;
-    }
+#legend .completeddot {
+    background-color: #10b981;
 }

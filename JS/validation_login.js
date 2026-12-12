@@ -1,63 +1,59 @@
+sessionStorage.removeItem("travelmate_email");
+
+// Registration returns here with the email filled in. Jodi Ami reg kori
+let registeredEmail = sessionStorage.getItem("travelmate_registered");
+if (registeredEmail) {
+    document.getElementById("user_mail").value = registeredEmail;
+    sessionStorage.removeItem("travelmate_registered");
+}
+
 function validateLogin(form) {
-    const mail = form.user_mail.value;
+    const mail = form.user_mail.value.trim().toLowerCase();
     const password = form.user_password.value;
 
-    // Remove old error
-    const oldErrors = form.querySelectorAll(".error");
-    for (let i = 0; i < oldErrors.length; i++) {
-        oldErrors[i].remove();
-    }
+    const error1 = document.getElementById("error1");
+    const error2 = document.getElementById("error2");
 
-    const error1 = document.createElement("span");
-    const error2 = document.createElement("span");
-
-    error1.className = "error";
-    error2.className = "error";
+    error1.innerHTML = "";
+    error2.innerHTML = "";
 
     let isValid = true;
 
-    const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (mail === "") {
-        error1.textContent = "Email is required.";
+        error1.innerHTML = "Email is required.";
         isValid = false;
     } else if (!regex.test(mail)) {
-        error1.textContent = "Please enter a valid email address.";
+        error1.innerHTML = "Please enter a valid email address.";
         isValid = false;
     }
 
     if (password === "") {
-        error2.textContent = "Password is required.";
+        error2.innerHTML = "Password is required.";
         isValid = false;
     } else if (password.length < 8) {
-        error2.textContent = "Password must be at least 8 characters long.";
+        error2.innerHTML = "Password must be at least 8 characters long.";
         isValid = false;
-    } else if (password != password.trim()) {
-        error2.textContent = "Password cannot have spaces.";
+    } else if (/\s/.test(password)) {
+        error2.innerHTML = "Password cannot have spaces.";
         isValid = false;
     } else if (!/^[\x20-\x7E\u00A0-\uFFFF]+$/.test(password)) {
-        error2.textContent = "Password contains invalid characters.";
+        error2.innerHTML = "Password contains invalid characters.";
         isValid = false;
-    }
-
-    // Insert Span
-    if (error1.textContent) {
-        form.user_mail.insertAdjacentElement("beforebegin", error1);
-    }
-    if (error2.textContent) {
-        form.user_password.insertAdjacentElement("beforebegin", error2);
     }
 
     // Next page, Dashboard
     if (isValid) {
-       if (mail === "admin@email.com") {
+        sessionStorage.setItem("travelmate_email", mail);
+        if (mail === "admin@email.com") {
             window.location.href = "admin_page.html";
         } else if (mail === "manager@email.com") {
             window.location.href = "manager_dashboard.html";
         } else if (mail === "guide@email.com") {
             window.location.href = "tourguide_dashboard.html";
         } else {
-            window.location.href = "tourrist_dashboard.html";
+            window.location.href = "tourist_dashboard.html";
         }
     }
 

@@ -1,45 +1,42 @@
+function filterTours() {
+    let destination = document.getElementById("destination").selectedIndex - 1;
+    let budget = document.getElementById("max_budget").value;
+    let table = document.getElementById("popularToursTable");
+    table.innerHTML = "";
 
-function search(form) {
-    const destination = form.destination.value;
-    const maxBudget = form.max_budget.value;
-
-    const oldError1 = document.getElementById("error1");
-    const oldError2 = document.getElementById("error2");
-
-    if (oldError1) {
-        oldError1.remove();
+    for (let i = 0; i < packages.length; i++) {
+        let tour = packages[i];
+        if (destination !== -1 && tour.destination !== destination) {
+            continue;
+        }
+        if (budget !== "" && tour.price >= Number(budget)) {
+            continue;
+        }
+        addRow(table, [tour.name, destinations[tour.destination].label, priceText(tour.price), duration(tour.days)]);
     }
 
-    if (oldError2) {
-        oldError2.remove();
+    if (table.rows.length === 0) {
+        let cell = table.insertRow().insertCell();
+        cell.colSpan = 4;
+        cell.innerHTML = "No tours found for this selection.";
     }
+}
 
-    const error1 = document.createElement("span");
-    const error2 = document.createElement("span");
+function searchTours(form) {
+    let error1 = document.getElementById("error1");
+    let error2 = document.getElementById("error2");
+    error1.innerHTML = "";
+    error2.innerHTML = "";
 
-    error1.id = "error1";
-    error2.id = "error2";
-
-    error1.className = "error";
-    error2.className = "error";
-
-    let flag = true;
-
-    if (destination === "") {
-        error1.textContent = "Destination is required.";
-        form.destination.parentNode.appendChild(error1);
-        flag = false;
+    if (form.destination.value === "") {
+        error1.innerHTML = "Destination is required.";
     }
-
-    if (maxBudget === "") {
-        error2.textContent = "Max Budget is required.";
-        form.max_budget.parentNode.appendChild(error2);
-        flag = false;
+    if (form.max_budget.value === "") {
+        error2.innerHTML = "Max Budget is required.";
     }
-
-    if (flag === true) {
-        alert("Validation successful!");
-    }
-
+    filterTours();
     return false;
 }
+
+showDestinations();
+filterTours();

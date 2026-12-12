@@ -11,10 +11,6 @@
 
 #rightcolumn {
     vertical-align: top;
-
-    fieldset + fieldset {
-        margin-top: 16px;
-    }
 }
 
 /* Manage Trip card */

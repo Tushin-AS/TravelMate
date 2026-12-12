@@ -4,7 +4,7 @@ function validateForgot(form) {
     const error1 = document.getElementById("error1");
     const resetmessage = document.getElementById("resetmessage");
     let isValid = true;
-    const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
+    const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     error1.innerHTML = "";
     resetmessage.innerHTML = "";
@@ -18,7 +18,7 @@ function validateForgot(form) {
     }
 
     if (isValid) {
-        resetmessage.innerHTML = "A password reset link has been sent to " + mail + " (sample data only).";
+        resetmessage.innerHTML = "Email validated for " + mail + ". This demo does not send reset links.";
         form.reset();
     }
 

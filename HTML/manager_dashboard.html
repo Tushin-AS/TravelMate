@@ -3,13 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="/CSS/style_common_dash.css">
-        <link rel="stylesheet" href="/CSS/style_manager_dash.css">
-        <link rel="icon" type="image/png" href="/Images/visa_logo.svg">
+        <link rel="stylesheet" href="../CSS/style_common_dash.css">
+        <link rel="stylesheet" href="../CSS/style_manager_dash.css">
+        <link rel="icon" type="image/svg+xml" href="../Images/visa_logo.svg">
         <title>Manager Dashboard</title>
     </head>
     <body>
-        
+
         <div id="dashboardoption">
             <div id="brand">
                 <h1 id="logo">T</h1>
@@ -18,11 +18,11 @@
 
             <ul id="dashboardlist">
                 <li class="active"><a href="manager_dashboard.html">Dashboard</a></li>
-                <li><a href="manage_packages.html">Manage Packages</a></li>
-                <li><a href="#">Bookings</a></li>
-                <li><a href="#">Assign Guide</a></li>
-                <li><a href="#">Reports</a></li>
-                <li><a href="#">Profile</a></li>
+                <li><a href="manage_package.html">Manage Packages</a></li>
+                <li><a href="#recentbookings">Bookings</a></li>
+                <li><a href="tourguide_dashboard.html?from=manager#assignedschedule">Assign Guide</a></li>
+                <li><a href="#statstable">Reports</a></li>
+                <li><a href="account_settings.html?role=manager">Profile</a></li>
                 <li><a href="login_page.html">Logout</a></li>
             </ul>
 
@@ -35,7 +35,7 @@
             </div>
         </div>
 
-        
+
         <div class="header">
             <div id="headertitle">
                 <h4>Overview</h4>
@@ -51,7 +51,7 @@
             </div>
         </div>
 
-        
+
         <div id="maincontent">
             <table id="layouttable">
                 <tr>
@@ -62,7 +62,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9636;</span>
                                     <div>
-                                        <p class="statlabel">Packages</p>
+                                        <p class="statlabel"><a href="manage_package.html">Packages</a></p>
                                         <p class="statnumber">34</p>
                                     </div>
                                 </td>
@@ -70,7 +70,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9638;</span>
                                     <div>
-                                        <p class="statlabel">Bookings</p>
+                                        <p class="statlabel"><a href="manager_dashboard.html#recentbookings">Bookings</a></p>
                                         <p class="statnumber">56</p>
                                     </div>
                                 </td>
@@ -78,7 +78,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9639;</span>
                                     <div>
-                                        <p class="statlabel">Pending</p>
+                                        <p class="statlabel"><a href="manager_dashboard.html#recentbookings">Pending</a></p>
                                         <p class="statnumber">12</p>
                                     </div>
                                 </td>
@@ -86,7 +86,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9786;</span>
                                     <div>
-                                        <p class="statlabel">Guides</p>
+                                        <p class="statlabel"><a href="tourguide_dashboard.html?from=manager#assignedschedule">Guides</a></p>
                                         <p class="statnumber">18</p>
                                     </div>
                                 </td>
@@ -100,7 +100,7 @@
                         <fieldset id="recentbookings">
                             <legend>Latest Activity</legend>
                             <p>Recent Bookings</p>
-                            <a href="#" class="viewall">View All &rarr;</a>
+                            <a href="#recentbookings" class="viewall">View All &rarr;</a>
                             <table class="datatable">
                                 <thead>
                                     <tr>
@@ -142,13 +142,16 @@
                 <tr>
                     <td>
                         <div id="actionbuttons">
-                            <input type="button" id="addpackagebtn" value="Add New Package">
-                            <input type="button" id="assignguidebtn" class="btnteal" value="Assign Tour Guide">
-                            <input type="button" id="viewreportsbtn" class="btnlight" value="View Reports">
+                            <input type="button" id="addpackagebtn" value="Add New Package" onclick="location.href='manage_package.html#packageform'">
+                            <input type="button" id="assignguidebtn" class="btnteal" value="Assign Tour Guide" onclick="location.href='tourguide_dashboard.html?from=manager#assignedschedule'">
+                            <input type="button" id="viewreportsbtn" class="btnlight" value="View Reports" onclick="location.href='#statstable'">
                         </div>
                     </td>
                 </tr>
             </table>
         </div>
+
+        <script src="../JS/travel_data.js"></script>
+        <script src="../JS/dashboard.js"></script>
     </body>
 </html>
