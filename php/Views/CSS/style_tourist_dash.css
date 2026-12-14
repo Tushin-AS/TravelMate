@@ -1,0 +1,27 @@
+#maincontent {
+    padding-bottom: 110px;
+}
+
+#searchtable {
+    border-collapse: separate;
+    border-spacing: 12px 6px;
+    margin: 0 -12px;
+    width: calc(100% + 24px);
+}
+
+#searchtable td {
+    vertical-align: bottom;
+}
+
+#searchtable label {
+    display: inline;
+}
+
+#searchtable select {
+    margin-bottom: 0;
+}
+
+#searchbtn {
+    border: none;
+    padding: 12px 24px;
+}

@@ -1,3 +1,3 @@
-<?php 
-header("Location: php/Controllers/IndexController.php");
+<?php
+    header("Location: php/Controllers/homeIndexController.php");
 ?>
