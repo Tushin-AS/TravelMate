@@ -106,7 +106,6 @@ if (recent) {
     }
 }
 
-
 //Dashboard totals
 function setStat(color, value) {
 
@@ -116,10 +115,8 @@ function setStat(color, value) {
     card.getElementsByClassName("statnumber")[0].textContent = value;
 }
 
-
 // Each list starts with3 sample entries
 let packageChange = packages.length - 3;
-
 
 //Manager dashboard
 if (managerPage) {
@@ -128,7 +125,6 @@ if (managerPage) {
     setStat("green", 56 + bookings.length);
     setStat("red", 12 + bookings.length);
 }
-
 
 // Admin dashboard
 if (document.getElementById("performance")) {
