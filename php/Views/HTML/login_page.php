@@ -18,7 +18,7 @@
                 <td id="left">
                     <fieldset>
                         <h1 id="logo"><span>T</span></h1>
-                        <h3 id="logo2"><a href="homePage.html"><span>TravelMate</span></a></h3>
+                        <h3 id="logo2"><a href="../Controllers/homeIndexController.php"><span>TravelMate</span></a></h3>
                         <div id="intro1">
                         <p>EXPLORE WITHOUT LIMITS</p>
                         <h1>Your journey<br>starts here</h1>
@@ -28,7 +28,8 @@
                     </fieldset>
                 </td>
                 <td id="right">
-                    <form method="post" onsubmit="return validateLogin(this);" novalidate>
+                    <!--Form-->
+                    <form action="../Controllers/loginController.php" method="post" onsubmit="return validateLogin(this);" novalidate>
                         <fieldset>
                             <div id="login11">
                             <p id="welcome">Welcome To TravelMate</p>
@@ -47,7 +48,7 @@
                             <br>
                             <input type="submit" value="Log-in">
                             <p>Don't have account?</p>
-                            <a id="createaccount" href="registration.html" class="link">Create New Account</a>
+                            <a id="createaccount" href="../Controllers/registrationIndexController.php" class="link">Create New Account</a>
                             </div>
                         </fieldset>
                     </form>

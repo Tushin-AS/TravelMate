@@ -22,13 +22,13 @@
             </div>
 
             <ul id="dashboardlist">
-                <li><a href="manager_dashboard.html">Dashboard</a></li>
-                <li class="active"><a href="manage_package.html">Manage Packages</a></li>
-                <li><a href="manager_dashboard.html#recentbookings">Bookings</a></li>
-                <li><a href="tourguide_dashboard.html?from=manager#assignedschedule">Assign Guide</a></li>
-                <li><a href="manager_dashboard.html#statstable">Reports</a></li>
-                <li><a href="account_settings.html?role=manager">Profile</a></li>
-                <li><a href="login_page.html">Logout</a></li>
+                <li><a href="../Controllers/managerDashIndexController.php">Dashboard</a></li>
+                <li class="active"><a href="../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
+                <li><a href="../Controllers/managerDashboardIndexController.php#recentbookings">Bookings</a></li>
+                <li><a href="../Controllers/tourGuideDashboardIndexController.php?from=manager#assignedschedule">Assign Guide</a></li>
+                <li><a href="../Controllers/managerDashboardIndexController.php#statstable">Reports</a></li>
+                <li><a href="../Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -63,7 +63,8 @@
                         <fieldset id="packageform">
                             <legend>Package Management</legend>
                             <p>Add / Edit Package</p>
-                            <form id="packageEntryForm" onsubmit="return checkPackage(this);" novalidate>
+                            <!--Form-->
+                            <form action="../Controllers/manage_packageController.php" id="packageEntryForm" onsubmit="return checkPackage(this);" novalidate>
                                 <table id="formtable">
                                     <tr>
                                         <td>
