@@ -22,11 +22,11 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="admin_page.html">Dashboard</a></li>
-                <li><a href="categories.html">Categories</a></li>
-                <li><a href="#performance">Analytics</a></li>
-                <li><a href="account_settings.html?role=admin">Profile</a></li>
-                <li><a href="login_page.html">Logout</a></li>
+                <li class="active"><a href="../Controllers/adminIndexController.php">Dashboard</a></li>
+                <li><a href="../Controllers/categoriesIndexController.php">Categories</a></li>
+                <li><a href="../Controllers/analyticsIndexController.php">Analytics</a></li> <!--No Page for Analytics yet-->
+                <li><a href="../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
+                <li><a href="../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">

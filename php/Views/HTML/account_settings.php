@@ -21,8 +21,8 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active" id="profileItem"><a id="profileLink" href="account_settings.html">Profile</a></li>
-                <li><a href="login_page.html">Logout</a></li>
+                <li class="active" id="profileItem"><a id="profileLink" href="../Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -64,7 +64,8 @@
                                         <fieldset id="personalinfo">
                                             <legend>Personal Information</legend>
                                             <p>Update Profile</p>
-                                            <form onsubmit="return updateProfile(this);" novalidate>
+                                            <!--Form-->
+                                            <form action="../Controllers/settingsController.php" onsubmit="return updateProfile(this);" novalidate>
                                                 <label for="full_name">Full Name</label>
                                                 <span id="error1" class="error"></span>
                                                 <input type="text" id="full_name" name="full_name" placeholder="Name">
@@ -88,7 +89,8 @@
                                         <fieldset id="changepassword">
                                             <legend>Account Security</legend>
                                             <p>Change Password</p>
-                                            <form onsubmit="return updatePassword(this);" novalidate>
+                                            <!--Form-->
+                                            <form action="../Controllers/settingsController.php" onsubmit="return updatePassword(this);" novalidate>
                                                 <label for="current_password">Current Password</label>
                                                 <span id="error4" class="error"></span>
                                                 <input type="password" id="current_password" name="current_password" placeholder="Enter current password">

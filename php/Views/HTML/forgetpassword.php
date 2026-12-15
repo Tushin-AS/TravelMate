@@ -18,7 +18,7 @@
                 <td id="leftforgot">
                     <div id="leftpanel">
                         <h1 id="logo"><span>T</span></h1>
-                        <h3 id="logo2"><a href="homePage.html">TravelMate</a></h3>
+                        <h3 id="logo2"><a href="../Controllers/homeIndexController.php">TravelMate</a></h3>
                         <div id="intro1">
                             <p id="tagline">EXPLORE WITHOUT LIMITS</p>
                             <h1>Your journey<br>starts here.</h1>
@@ -29,7 +29,8 @@
                 </td>
 
                 <td id="rightforgot">
-                    <form onsubmit="return validateForgot(this);" novalidate>
+                    <!--Form-->
+                    <form action="../Controllers/forgetController.php" onsubmit="return validateForgot(this);" novalidate>
                         <div id="forgot11">
                             <p id="welcome">Welcome To Tour Management System</p>
                             <h1>Forgot Password</h1>
@@ -45,7 +46,7 @@
                             </button>
                             <p id="resetmessage"></p>
 
-                            <p id="rememberpass">Remember your password? <a href="login_page.html">Login Here</a></p>
+                            <p id="rememberpass">Remember your password? <a href="../Controllers/loginIndexController.php">Login Here</a></p>
                         </div>
                     </form>
                 </td>

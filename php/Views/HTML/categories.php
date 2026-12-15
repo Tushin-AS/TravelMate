@@ -23,11 +23,11 @@
         </div>
 
         <ul id="dashboardlist">
-            <li><a href="admin_page.html">Dashboard</a></li>
-            <li class="active"><a href="categories.html">Categories</a></li>
-            <li><a href="admin_page.html#performance">Analytics</a></li>
-            <li><a href="account_settings.html?role=admin">Profile</a></li>
-            <li><a href="login_page.html">Logout</a></li>
+            <li><a href="../Controllers/adminIndexController.php">Dashboard</a></li>
+            <li class="active"><a href="../Controllers/categoriesIndexController.php">Categories</a></li>
+            <li><a href="../Controllers/analyticsIndexController.php">Analytics</a></li> <!--No Page for Analytics yet-->
+            <li><a href="../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
+            <li><a href="../Controllers/logoutController.php">Logout</a></li>
         </ul>
 
         <div id="sidebaruser">
@@ -65,7 +65,8 @@
                                 <fieldset id="categoryform">
                                     <legend>Travel Classification</legend>
                                     <p>Add / Edit Category</p>
-                                    <form onsubmit="return checkCategory(this);" novalidate>
+                                    <!--Form-->
+                                    <form action="../Controllers/categoriesController.php" onsubmit="return checkCategory(this);" novalidate>
                                         <label for="category_name">Category Name</label>
                                         <span id="error1" class="error"></span>
                                         <input type="text" id="category_name" name="category_name"
@@ -81,7 +82,8 @@
                                 <fieldset id="destinationform">
                                     <legend>Travel Locations</legend>
                                     <p>Add / Edit Destination</p>
-                                    <form onsubmit="return checkDestination(this);" novalidate>
+                                    <!--Form-->
+                                    <form action="../Controllers/categoriesController.php" onsubmit="return checkDestination(this);" novalidate>
                                         <label for="destination_name">Destination Name</label>
                                         <span id="error2" class="error"></span>
                                         <input type="text" id="destination_name" name="destination_name"
