@@ -22,3 +22,15 @@ function creadentialsMatch($username, $password) {
 	return false;
 }
 ?>
+
+<?php
+function getUserRole($username) {
+	$conn = getConnection();
+	$stmt = $conn->prepare("SELECT role FROM users WHERE email = ?");
+	$stmt->bind_param("s", $username);
+	$stmt->execute();
+	$result = $stmt->get_result();
+	$row = $result->fetch_assoc();
+	return $row ? $row['role'] : null;
+}
+?>

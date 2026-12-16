@@ -42,20 +42,6 @@ function validateLogin(form) {
         error2.innerHTML = "Password contains invalid characters.";
         isValid = false;
     }
-
-    // Next page, Dashboard
-    if (isValid) {
-        sessionStorage.setItem("travelmate_email", mail);
-        if (mail === "admin@email.com") {
-            window.location.href = "admin_page.html";
-        } else if (mail === "manager@email.com") {
-            window.location.href = "manager_dashboard.html";
-        } else if (mail === "guide@email.com") {
-            window.location.href = "tourguide_dashboard.html";
-        } else {
-            window.location.href = "tourist_dashboard.html";
-        }
-    }
-
-    return false;
+    
+    return isValid;
 }
