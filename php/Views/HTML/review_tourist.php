@@ -21,12 +21,12 @@
             </div>
 
             <ul id="dashboardlist">
-                <li><a href="tourist_dashboard.html">Dashboard</a></li>
-                <li><a href="tourist_dashboard.html#searchcard">Search Tours</a></li>
-                <li><a href="tour_booking.html">My Bookings</a></li>
-                <li class="active"><a href="review_tourist.html">Reviews</a></li>
-                <li><a href="account_settings.html">Profile</a></li>
-                <li><a href="login_page.html">Logout</a></li>
+                <li><a href="../Controllers/touristIndexController.php">Dashboard</a></li>
+                <li><a href="#searchcard">Search Tours</a></li>
+                <li><a href="../Controllers/tour_bookingIndexController.php">My Bookings</a></li>
+                <li class="active"><a href="../Controllers/reviewIndexController.php">Reviews</a></li>
+                <li><a href="../Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -61,7 +61,8 @@
                         <fieldset id="reviewcard">
                             <legend>Share Your Experience</legend>
                             <p>Submit Review</p>
-                            <form onsubmit="return checkReview(this);" novalidate>
+                            <!--Form-->
+                            <form action="../Controllers/reviewController.php" onsubmit="return checkReview(this);" novalidate>
                                 <label for="completed_package">Completed Package</label>
                                 <span id="error1" class="error"></span>
                                 <select id="completed_package" name="completed_package">

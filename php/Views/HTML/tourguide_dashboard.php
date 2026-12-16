@@ -22,12 +22,12 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="tourguide_dashboard.html">Dashboard</a></li>
-                <li><a href="#assignedschedule">My Schedule</a></li>
-                <li><a href="#managetrip">Upload Status</a></li>
-                <li><a href="#guidelines">Guidelines</a></li>
-                <li><a href="account_settings.html?role=guide">Profile</a></li>
-                <li><a href="login_page.html">Logout</a></li>
+                <li class="active"><a href="../Controllers/tourguideIndexController.php">Dashboard</a></li>
+                <li><a href="#assignedschedule">My Schedule</a></li> <!--No Such File Yet-->
+                <li><a href="#managetrip">Upload Status</a></li> <!--No Such File Yet-->
+                <li><a href="#guidelines">Guidelines</a></li> <!--No Such File Yet-->
+                <li><a href="../Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -100,7 +100,8 @@
                         <fieldset id="managetrip">
                             <legend>Manage Trip</legend>
                             <p>Update Tour Status</p>
-                            <form onsubmit="return updateStatus(this);" novalidate>
+                            <!--Form-->
+                            <form action="../Controllers/updateStatusController.php" onsubmit="return updateStatus(this);" novalidate>
                                 <label for="sel_p">Packages</label>
                                 <span id="error1" class="error"></span>
                                 <select name="sel_p" id="sel_p">

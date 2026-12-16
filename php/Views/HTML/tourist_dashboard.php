@@ -21,12 +21,12 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="tourist_dashboard.html">Dashboard</a></li>
+                <li class="active"><a href="../Controllers/touristIndexController.php">Dashboard</a></li>
                 <li><a href="#searchcard">Search Tours</a></li>
-                <li><a href="tour_booking.html">My Bookings</a></li>
-                <li><a href="review_tourist.html">Reviews</a></li>
-                <li><a href="account_settings.html">Profile</a></li>
-                <li><a href="login_page.html">Logout</a></li>
+                <li><a href="../Controllers/tour_bookingIndexController.php">My Bookings</a></li>
+                <li><a href="../Controllers/reviewIndexController.php">Reviews</a></li>
+                <li><a href="../Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -62,7 +62,8 @@
                             <legend>Find Your Next Journey</legend>
                             <p>Search Tours</p>
 
-                            <form method="get" onsubmit="return searchTours(this);" novalidate>
+                            <!--Form-->
+                            <form action="../Controllers/searchToursController.php" method="get" onsubmit="return searchTours(this);" novalidate>
 
                                 <table id="searchtable">
                                     <tr>
