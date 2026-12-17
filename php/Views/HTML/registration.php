@@ -66,8 +66,9 @@
                             <span class="error" id="error6"></span>
                             <select name="role" id="role">
                                 <option value="">Select Role</option>
-                                <option value="Staff">Staff</option>
-                                <option value="Traveler">Traveler</option>
+                                <option value="manager">Manager</option>
+                                <option value="guide">Guide</option>
+                                <option value="tourist">Tourist</option>
                             </select>
                             <br>
                             <input type="submit" value="Register">
