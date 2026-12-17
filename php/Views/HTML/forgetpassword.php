@@ -30,7 +30,7 @@
 
                 <td id="rightforgot">
                     <!--Form-->
-                    <form action="../Controllers/forgetController.php" onsubmit="return validateForgot(this);" novalidate>
+                    <form method="post" action="../Controllers/forgetController.php" onsubmit="return validateForgot(this);" novalidate>
                         <div id="forgot11">
                             <p id="welcome">Welcome To Tour Management System</p>
                             <h1>Forgot Password</h1>
