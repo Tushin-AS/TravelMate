@@ -21,12 +21,12 @@
             </div>
 
             <ul id="dashboardlist">
-                <li><a href="../Controllers/touristIndexController.php">Dashboard</a></li>
+                <li><a href="/php/Controllers/touristIndexController.php">Dashboard</a></li>
                 <li><a href="#searchcard">Search Tours</a></li>
-                <li class="active"><a href="../Controllers/tour_bookingIndexController.php">My Bookings</a></li>
-                <li><a href="../Controllers/reviewIndexController.php">Reviews</a></li>
-                <li><a href="../Controllers/settingsIndexController.php">Profile</a></li>
-                <li><a href="../Controllers/logoutController.php">Logout</a></li>
+                <li class="active"><a href="/php/Controllers/tour_bookingIndexController.php">My Bookings</a></li>
+                <li><a href="/php/Controllers/reviewIndexController.php">Reviews</a></li>
+                <li><a href="/php/Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="/php/Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -100,7 +100,7 @@
                             <legend>Plan Your Trip</legend>
                             <p>Book a Tour</p>
                             <!--Form-->
-                            <form action="../Controllers/bookingController.php" onsubmit="return checkBooking(this);" novalidate>
+                            <form action="/php/Controllers/bookingController.php" onsubmit="return checkBooking(this);" novalidate>
                                 <label for="package">Select Package</label>
                                 <span id="error1" class="error"></span>
                                 <select id="package" name="package">

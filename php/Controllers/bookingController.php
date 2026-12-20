@@ -1,6 +1,6 @@
 <?php 
 
-require "../Models/Tour.php";
+require "/php/Models/Tour.php";
 
 session_start();
 $_SESSION['packageErrMsg'] = "";
@@ -10,7 +10,7 @@ $_SESSION['globalErrMsg'] = "";
 $_SESSION['successMsg'] = "";
 
 if (!isset($_SESSION['username']) || $_SESSION['role'] !== "tourist") {
-	header("Location: LoginIndexController.php");
+	header("Location: /php/Controllers/LoginIndexController.php");
 	exit;
 }
 
