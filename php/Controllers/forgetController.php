@@ -22,22 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 	else {
 		$isValidUser = emailExists($username);
 		if ($isValidUser) {
-			$token = bin2hex(random_bytes(32));
-			$tokenHash = hash('sha256', $token);
-			$expiry = date("Y-m-d H:i:s", time() + 3600);
-
-			$isSaved = saveResetToken($username, $tokenHash, $expiry);
-			if ($isSaved) {
-				$resetLink = "http://localhost/TravelMate/Views/resetPassword.php?token=" . $token;
-				$subject = "TravelMate Password Reset";
-				$message = "Click the link below to reset your password. It expires in 1 hour.\n\n" . $resetLink;
-				mail($username, $subject, $message);
-			}
-			else {
-				$_SESSION['globalErrMsg'] = "Something went wrong. Please try again";
-				header("Location: ForgetIndexController.php");
-				exit;
-			}
+			// Noman's Part - I have no idea......
 		}
 
 		// Same message whether the email exists or not
@@ -50,16 +35,3 @@ else {
 	header("Location: ForgetIndexController.php");
 }
 ?>
-
-function saveResetToken($email, $tokenHash, $expiry) {
-	$conn = getConnection();
-
-	$stmt = $conn->prepare("UPDATE users SET reset_token = ?, reset_expiry = ? WHERE email = ?");
-	$stmt->bind_param("sss", $tokenHash, $expiry, $email);
-	$result = $stmt->execute();
-
-	$stmt->close();
-	$conn->close();
-
-	return $result;
-}

@@ -1,6 +1,6 @@
 <?php 
 
-require "../Models/User.php";
+require_once "../php/Models/User.php";
 
 session_start();
 $_SESSION['usernameErrMsg'] = "";
@@ -48,17 +48,17 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 			$_SESSION['username'] = $username;
 			$_SESSION['role'] = $role;
 
-			if ($role === "Admin") {
-				header("Location: ../views/adminDashboard.php");
+			if ($role === "admin") {
+				header("Location: ../php/Controllers/adminIndexController.php");
 			}
-			elseif ($role === "Manager") {
-				header("Location: ../views/managerDashboard.php");
+			elseif ($role === "manager") {
+				header("Location: ../php/Controllers/managerDashIndexController.php");
 			}
-			elseif ($role === "Guide") {
-				header("Location: ../views/guideDashboard.php");
+			elseif ($role === "guide") {
+				header("Location: ../php/Controllers/tourguideIndexController.php");
 			}
-			elseif ($role === "Tourist") {
-				header("Location: ../views/touristDashboard.php");
+			elseif ($role === "tourist") {
+				header("Location: ../php/Controllers/touristIndexController.php");
 			}
 			else {
 				$_SESSION['globalErrMsg'] = "User role is not valid";
