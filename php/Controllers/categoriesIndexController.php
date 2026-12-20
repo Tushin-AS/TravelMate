@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/categories.php");
+    header("Location: ../Views/HTML/categories.php");
+    exit;
 ?>

@@ -17,16 +17,16 @@
         <div id="dashboardoption">
             <div id="brand">
                 <h1 id="logo">T</h1>
-                <h4 id="logo2">TravelMate</h4>
+                <h4 id="logo2"><a href="../../Controllers/homeIndexController.php">TravelMate</a></h4>
             </div>
 
             <ul id="dashboardlist">
-                <li><a href="../Controllers/touristIndexController.php">Dashboard</a></li>
-                <li><a href="#searchcard">Search Tours</a></li>
-                <li class="active"><a href="../Controllers/tour_bookingIndexController.php">My Bookings</a></li>
-                <li><a href="../Controllers/reviewIndexController.php">Reviews</a></li>
-                <li><a href="../Controllers/settingsIndexController.php">Profile</a></li>
-                <li><a href="../Controllers/logoutController.php">Logout</a></li>
+                <li><a href="../../Controllers/touristIndexController.php">Dashboard</a></li>
+                <li><a href="tourist_dashboard.php?page=search">Search Tours</a></li>
+                <li class="active"><a href="../../Controllers/tour_bookingIndexController.php">My Bookings</a></li>
+                <li><a href="../../Controllers/reviewIndexController.php">Reviews</a></li>
+                <li><a href="../../Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -100,7 +100,7 @@
                             <legend>Plan Your Trip</legend>
                             <p>Book a Tour</p>
                             <!--Form-->
-                            <form action="../Controllers/bookingController.php" onsubmit="return checkBooking(this);" novalidate>
+                            <form action="../../Controllers/bookingController.php" onsubmit="return checkBooking(this);" novalidate>
                                 <label for="package">Select Package</label>
                                 <span id="error1" class="error"></span>
                                 <select id="package" name="package">

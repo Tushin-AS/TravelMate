@@ -9,7 +9,7 @@ $_SESSION['globalErrMsg'] = "";
 $_SESSION['successMsg'] = "";
 
 if (!isset($_SESSION['username']) || $_SESSION['role'] !== "guide") {
-	header("Location: LoginIndexController.php");
+	header("Location: loginIndexController.php");
 	exit;
 }
 

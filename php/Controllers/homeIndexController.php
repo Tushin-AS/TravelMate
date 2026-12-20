@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/homePage.php");
+    header("Location: ../Views/HTML/homePage.php");
+    exit;
 ?>

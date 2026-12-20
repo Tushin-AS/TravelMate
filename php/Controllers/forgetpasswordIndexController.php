@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/forgetpassword.php");
+    header("Location: ../Views/HTML/forgetpassword.php");
+    exit;
 ?>

@@ -122,22 +122,22 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 	}
 
 	if (!$isValid) {
-		header("Location: RegisterIndexController.php");
+		header("Location: registrationIndexController.php");
 	}
 	else {
 		$isRegistered = registerUser($first_name, $last_name, $email, $password, $role);
 		if ($isRegistered) {
 			$_SESSION['registeredEmail'] = $email;
-			header("Location: LoginIndexController.php");
+			header("Location: loginIndexController.php");
 		}
 		else {
 			$_SESSION['globalErrMsg'] = "Registration failed. Please try again";
-			header("Location: RegisterIndexController.php");
+			header("Location: registrationIndexController.php");
 		}
 	}
 }
 else {
 	$_SESSION['globalErrMsg'] = "Something went wrong";
-	header("Location: RegisterIndexController.php");
+	header("Location: registrationIndexController.php");
 }
 ?>

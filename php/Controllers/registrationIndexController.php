@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/registration.php");
+    header("Location: ../Views/HTML/registration.php");
+    exit;
 ?>

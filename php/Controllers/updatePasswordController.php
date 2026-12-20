@@ -10,7 +10,7 @@ $_SESSION['globalErrMsg'] = "";
 $_SESSION['successMsg'] = "";
 
 if (!isset($_SESSION['username'])) {
-	header("Location: LoginIndexController.php");
+	header("Location: loginIndexController.php");
 	exit;
 }
 
