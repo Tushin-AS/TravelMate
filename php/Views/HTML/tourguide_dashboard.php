@@ -1,5 +1,20 @@
 <?php
     session_start();
+    $fromManager = isset($_GET["from"]) && $_GET["from"] === "manager";
+
+    if ($fromManager) {
+        $title = "Guide Schedule";
+        $roleName = "Agency Manager";
+        $initial = "M";
+        $name = "Manager";
+        $schedule = "Assigned Schedule";
+    } else {
+        $title = "Tour Guide Dashboard";
+        $roleName = "Tour Guide";
+        $initial = "G";
+        $name = "Guide";
+        $schedule = "My Assigned Schedule";
+    }
 ?>
 
 <!DOCTYPE html>
@@ -10,7 +25,7 @@
         <link rel="stylesheet" href="../CSS/style_common_dash.css">
         <link rel="stylesheet" href="../CSS/style_guide_dash.css">
         <link rel="icon" type="image/svg+xml" href="../Images/visa_logo.svg">
-        <title>Tour Guide Dashboard</title>
+        <title><?php echo $title; ?></title>
     </head>
 
     <body>
@@ -22,18 +37,27 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="../../Controllers/tourguideIndexController.php">Dashboard</a></li>
-                <li><a href="#assignedschedule">My Schedule</a></li> <!--No Such File Yet-->
-                <li><a href="#managetrip">Upload Status</a></li> <!--No Such File Yet-->
-                <li><a href="#guidelines">Guidelines</a></li> <!--No Such File Yet-->
-                <li><a href="../../Controllers/settingsIndexController.php?role=guide">Profile</a></li>
+                <?php if ($fromManager) { ?>
+                    <li><a href="../../Controllers/managerDashIndexController.php">Dashboard</a></li>
+                    <li><a href="../../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
+                    <li><a href="../../Controllers/managerDashIndexController.php#recentbookings">Bookings</a></li>
+                    <li class="active"><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Guide Schedule</a></li>
+                    <li><a href="../../Controllers/managerDashIndexController.php#statstable">Reports</a></li>
+                    <li><a href="../../Controllers/settingsIndexController.php?role=manager">Profile</a></li>
+                <?php } else { ?>
+                    <li id="dashboardItem" class="active"><a href="../../Controllers/tourguideIndexController.php">Dashboard</a></li>
+                    <li id="assignedscheduleMenu"><a href="#assignedschedule">My Schedule</a></li>
+                    <li id="managetripMenu"><a href="#managetrip">Upload Status</a></li>
+                    <li id="guidelinesMenu"><a href="#guidelines">Guidelines</a></li>
+                    <li><a href="../../Controllers/settingsIndexController.php?role=guide">Profile</a></li>
+                <?php } ?>
                 <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
-                <span class="avatar">G</span>
+                <span class="avatar"><?php echo $initial; ?></span>
                 <div>
-                    <p id="sidebarname">Tour Guide</p>
+                    <p id="sidebarname"><?php echo $roleName; ?></p>
                     <p id="sidebarstatus">Online</p>
                 </div>
             </div>
@@ -42,25 +66,25 @@
         <div class="header">
             <div id="headertitle">
                 <h4>Overview</h4>
-                <h3>Tour Guide Dashboard</h3>
+                <h3 id="pageTitle"><?php echo $title; ?></h3>
             </div>
             <div id="headeruser">
                 <input type="button" id="notifybtn" value="&#9776;" title="Notifications">
-                <span class="avatar">G</span>
+                <span class="avatar"><?php echo $initial; ?></span>
                 <div>
                     <p id="welcometext">Welcome back</p>
-                    <p id="welcomename">Hi, Guide</p>
+                    <p id="welcomename">Hi, <?php echo $name; ?></p>
                 </div>
             </div>
         </div>
 
         <div id="maincontent">
             <table id="layouttable">
-                <tr>
+                <tr id="scheduleRow">
                     <td colspan="2">
                         <fieldset id="assignedschedule">
                             <legend>Upcoming Work</legend>
-                            <p>My Assigned Schedule</p>
+                            <p><?php echo $schedule; ?></p>
                             <table class="datatable">
                                 <thead>
                                     <tr>
@@ -95,7 +119,11 @@
                     </td>
                 </tr>
 
-                <tr>
+                <?php if ($fromManager) { ?>
+                <tr id="guideTools" hidden>
+                <?php } else { ?>
+                <tr id="guideTools">
+                <?php } ?>
                     <td id="leftcolumn">
                         <fieldset id="managetrip">
                             <legend>Manage Trip</legend>

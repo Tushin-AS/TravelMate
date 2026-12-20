@@ -25,7 +25,7 @@
                 <li><a href="../../Controllers/managerDashIndexController.php">Dashboard</a></li>
                 <li class="active"><a href="../../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
                 <li><a href="../../Controllers/managerDashIndexController.php#recentbookings">Bookings</a></li>
-                <li><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Assign Guide</a></li>
+                <li><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Guide Schedule</a></li>
                 <li><a href="../../Controllers/managerDashIndexController.php#statstable">Reports</a></li>
                 <li><a href="../../Controllers/settingsIndexController.php?role=manager">Profile</a></li>
                 <li><a href="../../Controllers/logoutController.php">Logout</a></li>

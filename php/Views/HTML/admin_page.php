@@ -22,9 +22,9 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="../../Controllers/adminIndexController.php">Dashboard</a></li>
+                <li id="dashboardItem" class="active"><a href="../../Controllers/adminIndexController.php">Dashboard</a></li>
                 <li><a href="../../Controllers/categoriesIndexController.php">Categories</a></li>
-                <li><a href="#performance">Analytics</a></li>
+                <li id="performanceMenu"><a href="#performance">Analytics</a></li>
                 <li><a href="../../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
                 <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
@@ -41,7 +41,7 @@
         <div class="header">
             <div id="headertitle">
                 <h4>Overview</h4>
-                <h3>Admin Dashboard</h3>
+                <h3 id="pageTitle">Admin Dashboard</h3>
             </div>
             <div id="headeruser">
                 <input type="button" id="notifybtn" value="&#9776;" title="Notifications">
@@ -55,7 +55,7 @@
 
         <div id="maincontent">
             <table id="layouttable">
-                <tr>
+                <tr id="statsRow">
                     <td>
                         <table id="statstable">
                             <tr>

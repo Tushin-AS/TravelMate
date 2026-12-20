@@ -29,7 +29,7 @@ else if (role === "manager") {
     addProfileLink("Dashboard", "../../Controllers/managerDashIndexController.php");
     addProfileLink("Manage Packages", "../../Controllers/manage_packageIndexController.php");
     addProfileLink("Bookings", "../../Controllers/managerDashIndexController.php#recentbookings");
-    addProfileLink("Assign Guide", "../../Controllers/tourguideIndexController.php?from=manager#assignedschedule");
+    addProfileLink("Guide Schedule", "../../Controllers/tourguideIndexController.php?from=manager#assignedschedule");
     addProfileLink("Reports", "../../Controllers/managerDashIndexController.php#statstable");
 }
 
@@ -56,11 +56,9 @@ document.getElementById("sidebarname").textContent = roleName;
 document.getElementById("headerAvatar").textContent = initial;
 document.getElementById("sidebarAvatar").textContent = initial;
 
-//saved information
 let email = getValue(profileKey + "_email");
 let phone = getValue(profileKey + "_phone");
 
-//Check empty values
 if (!profileName) {
     profileName = "";
 }
@@ -73,20 +71,16 @@ if (!phone) {
     phone = "";
 }
 
-//Display profile information
 document.getElementById("full_name").value = profileName;
 document.getElementById("user_mail").value = email;
 document.getElementById("phone").value = phone;
 
-//Welcome message
 if (profileName == "") {
     document.getElementById("welcomename").textContent = "Hi, " + roleName;
 } else {
     document.getElementById("welcomename").textContent = "Hi, " + profileName;
 }
 
-
-//Update Profile Validation
 function updateProfile(form) {
 
     const full_name = form.full_name.value.trim();

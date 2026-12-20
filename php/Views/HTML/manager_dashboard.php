@@ -10,7 +10,7 @@
         <link rel="stylesheet" href="../CSS/style_common_dash.css">
         <link rel="stylesheet" href="../CSS/style_manager_dash.css">
         <link rel="icon" type="image/svg+xml" href="../Images/visa_logo.svg">
-        <title>Manager Dashboard</title>
+        <title>Agency Manager Dashboard</title>
     </head>
     <body>
 
@@ -21,11 +21,11 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="../../Controllers/managerDashIndexController.php">Dashboard</a></li>
+                <li id="dashboardItem" class="active"><a href="../../Controllers/managerDashIndexController.php">Dashboard</a></li>
                 <li><a href="../../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
-                <li><a href="#recentbookings">Bookings</a></li>
-                <li><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Assign Guide</a></li>
-                <li><a href="#statstable">Reports</a></li>
+                <li id="recentbookingsMenu"><a href="#recentbookings">Bookings</a></li>
+                <li><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Guide Schedule</a></li>
+                <li id="statstableMenu"><a href="#statstable">Reports</a></li>
                 <li><a href="../../Controllers/settingsIndexController.php?role=manager">Profile</a></li>
                 <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
@@ -43,7 +43,7 @@
         <div class="header">
             <div id="headertitle">
                 <h4>Overview</h4>
-                <h3>Agency Manager Dashboard</h3>
+                <h3 id="pageTitle">Agency Manager Dashboard</h3>
             </div>
             <div id="headeruser">
                 <input type="button" id="notifybtn" value="&#9776;" title="Notifications">
@@ -58,7 +58,7 @@
 
         <div id="maincontent">
             <table id="layouttable">
-                <tr>
+                <tr id="statsRow">
                     <td>
                         <table id="statstable">
                             <tr>
@@ -99,12 +99,12 @@
                     </td>
                 </tr>
 
-                <tr>
+                <tr id="bookingsRow">
                     <td>
                         <fieldset id="recentbookings">
                             <legend>Latest Activity</legend>
                             <p>Recent Bookings</p>
-                            <a href="#recentbookings" class="viewall">View All &rarr;</a>
+                            <a href="#recentbookings" id="viewAllBookings" class="viewall">View All &rarr;</a>
                             <table class="datatable">
                                 <thead>
                                     <tr>
@@ -143,11 +143,11 @@
                     </td>
                 </tr>
 
-                <tr>
+                <tr id="actionsRow">
                     <td>
                         <div id="actionbuttons">
                             <input type="button" id="addpackagebtn" value="Add New Package" onclick="location.href='../../Controllers/manage_packageIndexController.php#packageform'">
-                            <input type="button" id="assignguidebtn" class="btnteal" value="Assign Tour Guide" onclick="location.href='../../Controllers/tourguideIndexController.php?from=manager#assignedschedule'">
+                            <input type="button" id="assignguidebtn" class="btnteal" value="View Guide Schedule" onclick="location.href='../../Controllers/tourguideIndexController.php?from=manager#assignedschedule'">
                             <input type="button" id="viewreportsbtn" class="btnlight" value="View Reports" onclick="location.href='#statstable'">
                         </div>
                     </td>

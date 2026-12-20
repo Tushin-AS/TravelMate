@@ -21,8 +21,8 @@
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="../../Controllers/touristIndexController.php">Dashboard</a></li>
-                <li><a href="#searchcard">Search Tours</a></li>
+                <li id="dashboardItem" class="active"><a href="../../Controllers/touristIndexController.php">Dashboard</a></li>
+                <li id="searchcardMenu"><a href="#searchcard">Search Tours</a></li>
                 <li><a href="../../Controllers/tour_bookingIndexController.php">My Bookings</a></li>
                 <li><a href="../../Controllers/reviewIndexController.php">Reviews</a></li>
                 <li><a href="../../Controllers/settingsIndexController.php">Profile</a></li>
@@ -41,7 +41,7 @@
         <div class="header">
             <div id="headertitle">
                 <h4>Overview</h4>
-                <h3>Tourist Dashboard</h3>
+                <h3 id="pageTitle">Tourist Dashboard</h3>
             </div>
 
             <div id="headeruser">
@@ -123,7 +123,7 @@
                     </td>
                 </tr>
 
-                <tr>
+                <tr id="bookingsRow">
                     <td>
                         <fieldset id="recentbookings">
                             <legend>Your Activity</legend>

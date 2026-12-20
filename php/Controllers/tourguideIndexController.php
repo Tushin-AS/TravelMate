@@ -4,6 +4,5 @@
     } else {
         header("Location: ../Views/HTML/tourguide_dashboard.php");
     }
-
     exit;
 ?>

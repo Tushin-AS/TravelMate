@@ -1,32 +1,59 @@
-// Sidebar
-let sidebar = document.getElementById("dashboardlist");
-let menu = sidebar.getElementsByTagName("a");
-let currentItem = sidebar.getElementsByClassName("active")[0];
+let dashboardTitle = document.title;
+let currentItem = document.getElementById("dashboardItem");
 
-function highlightMenu() {
-    let activeItem = currentItem;
+function showPage() {
+    let page = location.hash.substring(1);
+    if (page == "populartours") {
+        page = "searchcard";
+    }
+    currentItem.className = "";
+    currentItem = document.getElementById(page + "Menu");
 
-    for (let i = 0; i < menu.length; i++) {
-        let item = menu[i].parentElement;
-        item.className = "";
-
-        if (location.hash !== "" && menu[i].hash === location.hash) {
-            activeItem = item;
-        }
+    if (currentItem) {
+        document.title = currentItem.textContent;
+    } else {
+        currentItem = document.getElementById("dashboardItem");
+        document.title = dashboardTitle;
     }
 
-    activeItem.className = "active";
+    currentItem.className = "active";
+    document.getElementById("pageTitle").textContent = document.title;
+
+    // Manager
+    if (document.getElementById("actionsRow")) {
+        let bookingsOnly = page == "recentbookings";
+        let reportsOnly = page == "statstable";
+
+        document.getElementById("statsRow").hidden = bookingsOnly;
+        document.getElementById("bookingsRow").hidden = reportsOnly;
+        document.getElementById("actionsRow").hidden = bookingsOnly || reportsOnly;
+        document.getElementById("viewAllBookings").hidden = bookingsOnly;
+    }
+
+    // Tour guide
+    if (document.getElementById("scheduleRow")) {
+        document.getElementById("scheduleRow").hidden = page == "managetrip" || page == "guidelines";
+        document.getElementById("guideTools").hidden = page == "assignedschedule";
+        document.getElementById("leftcolumn").hidden = page == "guidelines";
+        document.getElementById("rightcolumn").hidden = page == "managetrip";
+    }
+
+    // Admin
+    if (document.getElementById("performance")) {
+        document.getElementById("statsRow").hidden = page == "performance";
+    }
+
+    // Tourist
+    if (document.getElementById("searchcard")) {
+        document.getElementById("bookingsRow").hidden = page == "searchcard";
+    }
 }
 
-highlightMenu();
-window.onhashchange = highlightMenu;
-
-if (location.search === "?from=manager") {
-    menu[0].href = "../../Controllers/managerDashIndexController.php";
+if (currentItem) {
+    showPage();
+    window.onhashchange = showPage;
 }
 
-
-//User role and welcome message
 let sidebarName = document.getElementById("sidebarname").textContent;
 let role = "tourist";
 
@@ -45,8 +72,6 @@ if (profileName) {
     document.getElementById("welcomename").textContent = "Hi, " + profileName;
 }
 
-
-// Clear old messages when the user edits a field
 document.oninput = function (event) {
 
     let field = event.target;
@@ -64,9 +89,6 @@ document.oninput = function (event) {
         }
     }
 };
-
-
-//Adda booking at the top of the table
 function showBooking(table, booking, manager) {
 
     let row = table.insertRow(0);
@@ -89,8 +111,6 @@ function showBooking(table, booking, manager) {
     }
 }
 
-
-// Recent bookings
 let recent = document.getElementById("recentbookings");
 let managerPage = document.getElementById("actionbuttons") !== null;
 
@@ -107,7 +127,6 @@ if (recent) {
 }
 
 
-//Dashboard totals
 function setStat(color, value) {
 
     let table = document.getElementById("statstable");
@@ -116,12 +135,9 @@ function setStat(color, value) {
     card.getElementsByClassName("statnumber")[0].textContent = value;
 }
 
-
-// Each list starts with3 sample entries
 let packageChange = packages.length - 3;
 
 
-//Manager dashboard
 if (managerPage) {
 
     setStat("blue", 34 + packageChange);
@@ -129,8 +145,6 @@ if (managerPage) {
     setStat("red", 12 + bookings.length);
 }
 
-
-// Admin dashboard
 if (document.getElementById("performance")) {
 
     let total = 589 + bookings.length;
@@ -141,29 +155,22 @@ if (document.getElementById("performance")) {
     setStat("orange", 24 + packageChange);
     setStat("green", total);
 
-
-    //Bookings overview
     let rows = document.getElementById("performancetable").rows;
 
     rows[0].cells[1].textContent = total;
     rows[2].cells[1].textContent = pending;
 
 
-    //Booking percentages
     let pendingPercent = Math.round(100 * pending / total);
     let approvedPercent = Math.round(100 * 177 / total);
     let completedPercent = 100 - pendingPercent - approvedPercent;
 
-
-    //Chart labels
     let legend = document.getElementById("legend").children;
 
     legend[0].lastChild.textContent = "Pending (" + pendingPercent + "%)";
     legend[1].lastChild.textContent = "Approved (" + approvedPercent + "%)";
     legend[2].lastChild.textContent = "Completed (" + completedPercent + "%)";
 
-
-    //Donut chart
     let donut = document.getElementById("donut");
 
     let blueEnd = pendingPercent + "%";
