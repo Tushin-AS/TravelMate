@@ -19,15 +19,15 @@
     <div id="dashboardoption">
         <div id="brand">
             <h1 id="logo">T</h1>
-            <h4 id="logo2">TravelMate</h4>
+            <h4 id="logo2"><a href="../../Controllers/homeIndexController.php">TravelMate</a></h4>
         </div>
 
         <ul id="dashboardlist">
-            <li><a href="../Controllers/adminIndexController.php">Dashboard</a></li>
-            <li class="active"><a href="../Controllers/categoriesIndexController.php">Categories</a></li>
-            <li><a href="../Controllers/analyticsIndexController.php">Analytics</a></li> <!--No Page for Analytics yet-->
-            <li><a href="../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
-            <li><a href="../Controllers/logoutController.php">Logout</a></li>
+            <li><a href="../../Controllers/adminIndexController.php">Dashboard</a></li>
+            <li class="active"><a href="../../Controllers/categoriesIndexController.php">Categories</a></li>
+            <li><a href="../../Controllers/adminIndexController.php#performance">Analytics</a></li>
+            <li><a href="../../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
+            <li><a href="../../Controllers/logoutController.php">Logout</a></li>
         </ul>
 
         <div id="sidebaruser">
@@ -66,7 +66,7 @@
                                     <legend>Travel Classification</legend>
                                     <p>Add / Edit Category</p>
                                     <!--Form-->
-                                    <form action="../Controllers/categoriesController.php" onsubmit="return checkCategory(this);" novalidate>
+                                    <form action="../../Controllers/categoriesController.php" onsubmit="return checkCategory(this);" novalidate>
                                         <label for="category_name">Category Name</label>
                                         <span id="error1" class="error"></span>
                                         <input type="text" id="category_name" name="category_name"
@@ -83,7 +83,7 @@
                                     <legend>Travel Locations</legend>
                                     <p>Add / Edit Destination</p>
                                     <!--Form-->
-                                    <form action="../Controllers/categoriesController.php" onsubmit="return checkDestination(this);" novalidate>
+                                    <form action="../../Controllers/categoriesController.php" onsubmit="return checkDestination(this);" novalidate>
                                         <label for="destination_name">Destination Name</label>
                                         <span id="error2" class="error"></span>
                                         <input type="text" id="destination_name" name="destination_name"

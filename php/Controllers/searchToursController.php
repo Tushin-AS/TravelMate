@@ -9,7 +9,7 @@ $_SESSION['globalErrMsg'] = "";
 $_SESSION['searchResults'] = [];
 
 if (!isset($_SESSION['username']) || $_SESSION['role'] !== "tourist") {
-	header("Location: LoginIndexController.php");
+	header("Location: loginIndexController.php");
 	exit;
 }
 
@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === "GET") {
 		$results = searchTours($destination, (int)$max_budget);
 		if ($results !== false) {
 			$_SESSION['searchResults'] = $results;
-			header("Location: touristIndexController.php#popularTours");
+			header("Location: touristIndexController.php#populartours");
 		}
 		else {
 			$_SESSION['globalErrMsg'] = "Search failed. Please try again";

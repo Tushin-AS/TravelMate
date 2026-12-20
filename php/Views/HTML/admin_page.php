@@ -18,15 +18,15 @@
         <div id="dashboardoption">
             <div id="brand">
                 <h1 id="logo">T</h1>
-                <h4 id="logo2">TravelMate</h4>
+                <h4 id="logo2"><a href="../../Controllers/homeIndexController.php">TravelMate</a></h4>
             </div>
 
             <ul id="dashboardlist">
-                <li class="active"><a href="../Controllers/adminIndexController.php">Dashboard</a></li>
-                <li><a href="../Controllers/categoriesIndexController.php">Categories</a></li>
-                <li><a href="../Controllers/analyticsIndexController.php">Analytics</a></li> <!--No Page for Analytics yet-->
-                <li><a href="../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
-                <li><a href="../Controllers/logoutController.php">Logout</a></li>
+                <li class="active"><a href="../../Controllers/adminIndexController.php">Dashboard</a></li>
+                <li><a href="../../Controllers/categoriesIndexController.php">Categories</a></li>
+                <li><a href="#performance">Analytics</a></li>
+                <li><a href="../../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
+                <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -87,7 +87,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9639;</span>
                                     <div>
-                                        <p class="statlabel"><a href="categories.html">Categories</a></p>
+                                        <p class="statlabel"><a href="../../Controllers/categoriesIndexController.php">Categories</a></p>
                                         <p class="statnumber">12</p>
                                     </div>
                                 </td>
@@ -95,7 +95,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9906;</span>
                                     <div>
-                                        <p class="statlabel"><a href="categories.html#destinationform">Destinations</a></p>
+                                        <p class="statlabel"><a href="../../Controllers/categoriesIndexController.php#destinationform">Destinations</a></p>
                                         <p class="statnumber">15</p>
                                     </div>
                                 </td>

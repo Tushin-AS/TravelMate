@@ -16,23 +16,23 @@
         <div id="topbar">
             <span id="topname">TravelMate Tour Management System</span>
             <span id="toplinks">
-                <a href="../Controllers/loginIndexController.php">Login</a>
-                <a href="../Controllers/registrationIndexController.php">Register</a>
-                <a href="../Controllers/forgetpasswordIndexController.php">Forgot Password</a>
+                <a href="../../Controllers/loginIndexController.php">Login</a>
+                <a href="../../Controllers/registrationIndexController.php">Register</a>
+                <a href="../../Controllers/forgetpasswordIndexController.php">Forgot Password</a>
             </span>
         </div>
 
         <!-- Blue navigation bar -->
         <table id="titlebar">
             <tr>
-                <td><a href="tourist_dashboard.html#populartours">Tours</a></td>
+                <td><a href="../../Controllers/touristIndexController.php#populartours">Tours</a></td>
                 <td><a href="#titlebar" onclick="alert('TravelMate helps you find tours, manage packages and request bookings.'); return false;">About</a></td>
                 <th>
-                    <h1><a href="home_page.html">T</a></h1>
+                    <h1><a href="../../Controllers/homeIndexController.php">T</a></h1>
                 </th>
                 <td><a href="#titlebar" onclick="alert('Contact information has not been added yet.'); return false;">Contact</a></td>
                 <td><a href="#titlebar" onclick="alert('Choose Login to open your dashboard, or Tours to browse available trips.'); return false;">Help</a></td>
-                <td><a href="../Controllers/loginIndexController.php">Login</a></td>
+                <td><a href="../../Controllers/loginIndexController.php">Login</a></td>
             </tr>
         </table>
 
@@ -50,10 +50,10 @@
         <table id="linkstrip">
             <tr>
                 <th>Important Links</th>
-                <td><a href="tourist_dashboard.html#populartours">Popular<br>Tours</a></td>
-                <td><a href="registration.html">Create<br>Account</a></td>
-                <td><a href="login_page.html">Traveler<br>Login</a></td>
-                <td><a href="forgot_page.html">Reset<br>Password</a></td>
+                <td><a href="../../Controllers/touristIndexController.php#populartours">Popular<br>Tours</a></td>
+                <td><a href="../../Controllers/registrationIndexController.php">Create<br>Account</a></td>
+                <td><a href="../../Controllers/loginIndexController.php">Traveler<br>Login</a></td>
+                <td><a href="../../Controllers/forgetpasswordIndexController.php">Reset<br>Password</a></td>
             </tr>
         </table>
 
@@ -87,13 +87,13 @@
                     </td>
                     <td>
                         <h4>Become a Traveler</h4>
-                        <p><a href="registration.html">Register</a></p>
-                        <p><a href="login_page.html">Login</a></p>
-                        <p><a href="forgot_page.html">Forgot Password</a></p>
+                        <p><a href="../../Controllers/registrationIndexController.php">Register</a></p>
+                        <p><a href="../../Controllers/loginIndexController.php">Login</a></p>
+                        <p><a href="../../Controllers/forgetpasswordIndexController.php">Forgot Password</a></p>
                     </td>
                     <td>
                         <h4>Explore</h4>
-                        <p><a href="tourist_dashboard.html#populartours">Popular Tours</a></p>
+                        <p><a href="../../Controllers/touristIndexController.php#populartours">Popular Tours</a></p>
                     </td>
                 </tr>
             </table>

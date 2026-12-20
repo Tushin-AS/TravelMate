@@ -22,7 +22,7 @@ highlightMenu();
 window.onhashchange = highlightMenu;
 
 if (location.search === "?from=manager") {
-    menu[0].href = "manager_dashboard.html";
+    menu[0].href = "../../Controllers/managerDashIndexController.php";
 }
 
 

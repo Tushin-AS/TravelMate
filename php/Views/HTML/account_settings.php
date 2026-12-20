@@ -17,12 +17,12 @@
         <div id="dashboardoption">
             <div id="brand">
                 <h1 id="logo">T</h1>
-                <h4 id="logo2">TravelMate</h4>
+                <h4 id="logo2"><a href="../../Controllers/homeIndexController.php">TravelMate</a></h4>
             </div>
 
             <ul id="dashboardlist">
-                <li class="active" id="profileItem"><a id="profileLink" href="../Controllers/settingsIndexController.php">Profile</a></li>
-                <li><a href="../Controllers/logoutController.php">Logout</a></li>
+                <li class="active" id="profileItem"><a id="profileLink" href="../../Controllers/settingsIndexController.php">Profile</a></li>
+                <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -65,7 +65,7 @@
                                             <legend>Personal Information</legend>
                                             <p>Update Profile</p>
                                             <!--Form-->
-                                            <form action="../Controllers/updateProfileController.php" onsubmit="return updateProfile(this);" novalidate>
+                                            <form action="../../Controllers/updateProfileController.php" onsubmit="return updateProfile(this);" novalidate>
                                                 <label for="full_name">Full Name</label>
                                                 <span id="error1" class="error"></span>
                                                 <input type="text" id="full_name" name="full_name" placeholder="Name">
@@ -90,7 +90,7 @@
                                             <legend>Account Security</legend>
                                             <p>Change Password</p>
                                             <!--Form-->
-                                            <form action="../Controllers/updatePasswordController.php" onsubmit="return updatePassword(this);" novalidate>
+                                            <form action="../../Controllers/updatePasswordController.php" onsubmit="return updatePassword(this);" novalidate>
                                                 <label for="current_password">Current Password</label>
                                                 <span id="error4" class="error"></span>
                                                 <input type="password" id="current_password" name="current_password" placeholder="Enter current password">

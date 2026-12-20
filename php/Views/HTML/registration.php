@@ -18,7 +18,7 @@
                 <td id="leftregister">
                     <fieldset>
                         <h1 id="logo"><span>T</span></h1>
-                        <h3 id="logo2"><a href="../Controllers/homeIndexController.php"><span>TravelMate</span></a></h3>
+                        <h3 id="logo2"><a href="../../Controllers/homeIndexController.php"><span>TravelMate</span></a></h3>
                         <div id="intro1">
                         <p>EXPLORE WITHOUT LIMITS</p>
                         <h1>Your journey<br>starts here</h1>
@@ -30,7 +30,7 @@
 
                 <td id ="rightregister">
                     <!--Form-->
-                    <form action="../Controllers/registrationController.php" method="post" onsubmit="return validateReg(this);" novalidate>
+                    <form action="../../Controllers/registrationController.php" method="post" onsubmit="return validateReg(this);" novalidate>
                         <fieldset>
                             <div id="register11">
                             <p id="welcome">Welcome To TravelMate</p>
@@ -73,7 +73,7 @@
                             <br>
                             <input type="submit" value="Register">
                             <p id="alreadyaccount">Already have an account?</p>
-                            <a href="../Controllers/loginIndexController.php" >Login Here</a>
+                            <a href="../../Controllers/loginIndexController.php" >Login Here</a>
                             </div>
                         </fieldset>
                     </form>

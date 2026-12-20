@@ -110,7 +110,7 @@ function validateReg(form) {
 
     if (isValid) {
         sessionStorage.setItem("travelmate_registered", mail);
-        window.location.href = "login_page.html";
+        window.location.href = "../../Controllers/loginIndexController.php";
     }
     return false;
 }

@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/tour_booking.php");
+    header("Location: ../Views/HTML/tour_booking.php");
+    exit;
 ?>

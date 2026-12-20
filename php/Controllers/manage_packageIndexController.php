@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/manage_package.php");
+    header("Location: ../Views/HTML/manage_package.php");
+    exit;
 ?>
