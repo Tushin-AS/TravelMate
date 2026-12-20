@@ -23,9 +23,9 @@
             <ul id="dashboardlist">
                 <li id="dashboardItem" class="active"><a href="../../Controllers/managerDashIndexController.php">Dashboard</a></li>
                 <li><a href="../../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
-                <li id="recentbookingsMenu"><a href="#recentbookings">Bookings</a></li>
-                <li><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Guide Schedule</a></li>
-                <li id="statstableMenu"><a href="#statstable">Reports</a></li>
+                <li id="recentbookingsMenu"><a href="?page=bookings">Bookings</a></li>
+                <li><a href="../../Controllers/tourguideIndexController.php?from=manager">Guide Schedule</a></li>
+                <li id="statstableMenu"><a href="?page=reports">Reports</a></li>
                 <li><a href="../../Controllers/settingsIndexController.php?role=manager">Profile</a></li>
                 <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
@@ -74,7 +74,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9638;</span>
                                     <div>
-                                        <p class="statlabel"><a href="#recentbookings">Bookings</a></p>
+                                        <p class="statlabel"><a href="?page=bookings">Bookings</a></p>
                                         <p class="statnumber">56</p>
                                     </div>
                                 </td>
@@ -82,7 +82,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9639;</span>
                                     <div>
-                                        <p class="statlabel"><a href="#recentbookings">Pending</a></p>
+                                        <p class="statlabel"><a href="?page=bookings">Pending</a></p>
                                         <p class="statnumber">12</p>
                                     </div>
                                 </td>
@@ -90,7 +90,7 @@
                                     <span class="statarrow">&#8599;</span>
                                     <span class="staticon">&#9786;</span>
                                     <div>
-                                        <p class="statlabel"><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Guides</a></p>
+                                        <p class="statlabel"><a href="../../Controllers/tourguideIndexController.php?from=manager">Guides</a></p>
                                         <p class="statnumber">18</p>
                                     </div>
                                 </td>
@@ -104,7 +104,7 @@
                         <fieldset id="recentbookings">
                             <legend>Latest Activity</legend>
                             <p>Recent Bookings</p>
-                            <a href="#recentbookings" id="viewAllBookings" class="viewall">View All &rarr;</a>
+                            <a href="?page=bookings" id="viewAllBookings" class="viewall">View All &rarr;</a>
                             <table class="datatable">
                                 <thead>
                                     <tr>
@@ -147,8 +147,8 @@
                     <td>
                         <div id="actionbuttons">
                             <input type="button" id="addpackagebtn" value="Add New Package" onclick="location.href='../../Controllers/manage_packageIndexController.php#packageform'">
-                            <input type="button" id="assignguidebtn" class="btnteal" value="View Guide Schedule" onclick="location.href='../../Controllers/tourguideIndexController.php?from=manager#assignedschedule'">
-                            <input type="button" id="viewreportsbtn" class="btnlight" value="View Reports" onclick="location.href='#statstable'">
+                            <input type="button" id="assignguidebtn" class="btnteal" value="View Guide Schedule" onclick="location.href='../../Controllers/tourguideIndexController.php?from=manager'">
+                            <input type="button" id="viewreportsbtn" class="btnlight" value="View Reports" onclick="location.href='?page=reports'">
                         </div>
                     </td>
                 </tr>

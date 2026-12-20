@@ -234,7 +234,6 @@ fieldset > p {
     margin-bottom: 16px;
 }
 
-
 .viewall {
     position: absolute;
     top: 26px;
@@ -247,7 +246,6 @@ fieldset > p {
 .viewall:hover {
     text-decoration: underline;
 }
-
 
 label {
     display: block;
@@ -292,7 +290,6 @@ textarea:focus,
 select:focus {
     border-color: #0d9488;
 }
-
 
 input[type="submit"],
 #actionbuttons input,

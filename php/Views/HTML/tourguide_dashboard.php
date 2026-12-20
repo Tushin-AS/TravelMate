@@ -1,5 +1,6 @@
 <?php
     session_start();
+
     $fromManager = isset($_GET["from"]) && $_GET["from"] === "manager";
 
     if ($fromManager) {
@@ -40,15 +41,15 @@
                 <?php if ($fromManager) { ?>
                     <li><a href="../../Controllers/managerDashIndexController.php">Dashboard</a></li>
                     <li><a href="../../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
-                    <li><a href="../../Controllers/managerDashIndexController.php#recentbookings">Bookings</a></li>
-                    <li class="active"><a href="../../Controllers/tourguideIndexController.php?from=manager#assignedschedule">Guide Schedule</a></li>
-                    <li><a href="../../Controllers/managerDashIndexController.php#statstable">Reports</a></li>
+                    <li><a href="manager_dashboard.php?page=bookings">Bookings</a></li>
+                    <li class="active"><a href="../../Controllers/tourguideIndexController.php?from=manager">Guide Schedule</a></li>
+                    <li><a href="manager_dashboard.php?page=reports">Reports</a></li>
                     <li><a href="../../Controllers/settingsIndexController.php?role=manager">Profile</a></li>
                 <?php } else { ?>
                     <li id="dashboardItem" class="active"><a href="../../Controllers/tourguideIndexController.php">Dashboard</a></li>
-                    <li id="assignedscheduleMenu"><a href="#assignedschedule">My Schedule</a></li>
-                    <li id="managetripMenu"><a href="#managetrip">Upload Status</a></li>
-                    <li id="guidelinesMenu"><a href="#guidelines">Guidelines</a></li>
+                    <li id="assignedscheduleMenu"><a href="?page=schedule">My Schedule</a></li>
+                    <li id="managetripMenu"><a href="?page=status">Upload Status</a></li>
+                    <li id="guidelinesMenu"><a href="?page=guidelines">Guidelines</a></li>
                     <li><a href="../../Controllers/settingsIndexController.php?role=guide">Profile</a></li>
                 <?php } ?>
                 <li><a href="../../Controllers/logoutController.php">Logout</a></li>

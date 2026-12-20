@@ -19,7 +19,7 @@ if (role === "admin") {
 
     addProfileLink("Dashboard", "../../Controllers/adminIndexController.php");
     addProfileLink("Categories", "../../Controllers/categoriesIndexController.php");
-    addProfileLink("Analytics", "../../Controllers/adminIndexController.php#performance");
+    addProfileLink("Analytics", "admin_page.php?page=analytics");
 }
 
 else if (role === "manager") {
@@ -28,9 +28,9 @@ else if (role === "manager") {
 
     addProfileLink("Dashboard", "../../Controllers/managerDashIndexController.php");
     addProfileLink("Manage Packages", "../../Controllers/manage_packageIndexController.php");
-    addProfileLink("Bookings", "../../Controllers/managerDashIndexController.php#recentbookings");
-    addProfileLink("Guide Schedule", "../../Controllers/tourguideIndexController.php?from=manager#assignedschedule");
-    addProfileLink("Reports", "../../Controllers/managerDashIndexController.php#statstable");
+    addProfileLink("Bookings", "manager_dashboard.php?page=bookings");
+    addProfileLink("Guide Schedule", "../../Controllers/tourguideIndexController.php?from=manager");
+    addProfileLink("Reports", "manager_dashboard.php?page=reports");
 }
 
 else if (role === "guide") {
@@ -38,14 +38,14 @@ else if (role === "guide") {
     initial = "G";
 
     addProfileLink("Dashboard", "../../Controllers/tourguideIndexController.php");
-    addProfileLink("My Schedule", "../../Controllers/tourguideIndexController.php#assignedschedule");
-    addProfileLink("Upload Status", "../../Controllers/tourguideIndexController.php#managetrip");
-    addProfileLink("Guidelines", "../../Controllers/tourguideIndexController.php#guidelines");
+    addProfileLink("My Schedule", "tourguide_dashboard.php?page=schedule");
+    addProfileLink("Upload Status", "tourguide_dashboard.php?page=status");
+    addProfileLink("Guidelines", "tourguide_dashboard.php?page=guidelines");
 }
 
 else {
     addProfileLink("Dashboard", "../../Controllers/touristIndexController.php");
-    addProfileLink("Search Tours", "../../Controllers/touristIndexController.php#searchcard");
+    addProfileLink("Search Tours", "tourist_dashboard.php?page=search");
     addProfileLink("My Bookings", "../../Controllers/tour_bookingIndexController.php");
     addProfileLink("Reviews", "../../Controllers/reviewIndexController.php");
 }
@@ -56,9 +56,11 @@ document.getElementById("sidebarname").textContent = roleName;
 document.getElementById("headerAvatar").textContent = initial;
 document.getElementById("sidebarAvatar").textContent = initial;
 
+//saved information
 let email = getValue(profileKey + "_email");
 let phone = getValue(profileKey + "_phone");
 
+//Check empty values
 if (!profileName) {
     profileName = "";
 }
@@ -71,16 +73,20 @@ if (!phone) {
     phone = "";
 }
 
+//Display profile information
 document.getElementById("full_name").value = profileName;
 document.getElementById("user_mail").value = email;
 document.getElementById("phone").value = phone;
 
+//Welcome message
 if (profileName == "") {
     document.getElementById("welcomename").textContent = "Hi, " + roleName;
 } else {
     document.getElementById("welcomename").textContent = "Hi, " + profileName;
 }
 
+
+//Update Profile Validation
 function updateProfile(form) {
 
     const full_name = form.full_name.value.trim();

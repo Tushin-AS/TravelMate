@@ -22,7 +22,7 @@
 
             <ul id="dashboardlist">
                 <li><a href="../../Controllers/touristIndexController.php">Dashboard</a></li>
-                <li><a href="../../Controllers/touristIndexController.php#searchcard">Search Tours</a></li>
+                <li><a href="tourist_dashboard.php?page=search">Search Tours</a></li>
                 <li class="active"><a href="../../Controllers/tour_bookingIndexController.php">My Bookings</a></li>
                 <li><a href="../../Controllers/reviewIndexController.php">Reviews</a></li>
                 <li><a href="../../Controllers/settingsIndexController.php">Profile</a></li>

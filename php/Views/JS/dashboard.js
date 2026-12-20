@@ -1,57 +1,51 @@
-let dashboardTitle = document.title;
-let currentItem = document.getElementById("dashboardItem");
+function selectMenu(id) {
+    let item = document.getElementById(id);
+    document.getElementById("dashboardItem").className = "";
+    item.className = "active";
+    document.getElementById("pageTitle").textContent = item.textContent;
+    document.title = item.textContent;
+}
 
-function showPage() {
-    let page = location.hash.substring(1);
-    if (page == "populartours") {
-        page = "searchcard";
-    }
-    currentItem.className = "";
-    currentItem = document.getElementById(page + "Menu");
-
-    if (currentItem) {
-        document.title = currentItem.textContent;
-    } else {
-        currentItem = document.getElementById("dashboardItem");
-        document.title = dashboardTitle;
-    }
-
-    currentItem.className = "active";
-    document.getElementById("pageTitle").textContent = document.title;
-
-    // Manager
-    if (document.getElementById("actionsRow")) {
-        let bookingsOnly = page == "recentbookings";
-        let reportsOnly = page == "statstable";
-
-        document.getElementById("statsRow").hidden = bookingsOnly;
-        document.getElementById("bookingsRow").hidden = reportsOnly;
-        document.getElementById("actionsRow").hidden = bookingsOnly || reportsOnly;
-        document.getElementById("viewAllBookings").hidden = bookingsOnly;
-    }
-
-    // Tour guide
-    if (document.getElementById("scheduleRow")) {
-        document.getElementById("scheduleRow").hidden = page == "managetrip" || page == "guidelines";
-        document.getElementById("guideTools").hidden = page == "assignedschedule";
-        document.getElementById("leftcolumn").hidden = page == "guidelines";
-        document.getElementById("rightcolumn").hidden = page == "managetrip";
-    }
-
-    // Admin
-    if (document.getElementById("performance")) {
-        document.getElementById("statsRow").hidden = page == "performance";
-    }
-
-    // Tourist
-    if (document.getElementById("searchcard")) {
-        document.getElementById("bookingsRow").hidden = page == "searchcard";
+// Manager
+if (document.getElementById("actionsRow")) {
+    if (location.search == "?page=bookings") {
+        selectMenu("recentbookingsMenu");
+        document.getElementById("statsRow").hidden = true;
+        document.getElementById("actionsRow").hidden = true;
+        document.getElementById("viewAllBookings").hidden = true;
+    } else if (location.search == "?page=reports") {
+        selectMenu("statstableMenu");
+        document.getElementById("bookingsRow").hidden = true;
+        document.getElementById("actionsRow").hidden = true;
     }
 }
 
-if (currentItem) {
-    showPage();
-    window.onhashchange = showPage;
+// Tour guide
+if (document.getElementById("assignedscheduleMenu")) {
+    if (location.search == "?page=schedule") {
+        selectMenu("assignedscheduleMenu");
+        document.getElementById("guideTools").hidden = true;
+    } else if (location.search == "?page=status") {
+        selectMenu("managetripMenu");
+        document.getElementById("scheduleRow").hidden = true;
+        document.getElementById("rightcolumn").hidden = true;
+    } else if (location.search == "?page=guidelines") {
+        selectMenu("guidelinesMenu");
+        document.getElementById("scheduleRow").hidden = true;
+        document.getElementById("leftcolumn").hidden = true;
+    }
+}
+
+// Admin
+if (document.getElementById("performanceMenu") && location.search == "?page=analytics") {
+    selectMenu("performanceMenu");
+    document.getElementById("statsRow").hidden = true;
+}
+
+// Tourist
+if (document.getElementById("searchcardMenu") && location.search == "?page=search") {
+    selectMenu("searchcardMenu");
+    document.getElementById("bookingsRow").hidden = true;
 }
 
 let sidebarName = document.getElementById("sidebarname").textContent;
@@ -110,7 +104,6 @@ function showBooking(table, booking, manager) {
         row.insertCell().textContent = amount;
     }
 }
-
 let recent = document.getElementById("recentbookings");
 let managerPage = document.getElementById("actionbuttons") !== null;
 
@@ -126,7 +119,6 @@ if (recent) {
     }
 }
 
-
 function setStat(color, value) {
 
     let table = document.getElementById("statstable");
@@ -134,6 +126,7 @@ function setStat(color, value) {
 
     card.getElementsByClassName("statnumber")[0].textContent = value;
 }
+
 
 let packageChange = packages.length - 3;
 
@@ -155,6 +148,7 @@ if (document.getElementById("performance")) {
     setStat("orange", 24 + packageChange);
     setStat("green", total);
 
+
     let rows = document.getElementById("performancetable").rows;
 
     rows[0].cells[1].textContent = total;
@@ -165,11 +159,15 @@ if (document.getElementById("performance")) {
     let approvedPercent = Math.round(100 * 177 / total);
     let completedPercent = 100 - pendingPercent - approvedPercent;
 
+
+
     let legend = document.getElementById("legend").children;
 
     legend[0].lastChild.textContent = "Pending (" + pendingPercent + "%)";
     legend[1].lastChild.textContent = "Approved (" + approvedPercent + "%)";
     legend[2].lastChild.textContent = "Completed (" + completedPercent + "%)";
+
+
 
     let donut = document.getElementById("donut");
 

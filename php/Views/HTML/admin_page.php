@@ -24,7 +24,7 @@
             <ul id="dashboardlist">
                 <li id="dashboardItem" class="active"><a href="../../Controllers/adminIndexController.php">Dashboard</a></li>
                 <li><a href="../../Controllers/categoriesIndexController.php">Categories</a></li>
-                <li id="performanceMenu"><a href="#performance">Analytics</a></li>
+                <li id="performanceMenu"><a href="?page=analytics">Analytics</a></li>
                 <li><a href="../../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
                 <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>

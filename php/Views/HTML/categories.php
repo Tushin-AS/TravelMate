@@ -25,7 +25,7 @@
         <ul id="dashboardlist">
             <li><a href="../../Controllers/adminIndexController.php">Dashboard</a></li>
             <li class="active"><a href="../../Controllers/categoriesIndexController.php">Categories</a></li>
-            <li><a href="../../Controllers/adminIndexController.php#performance">Analytics</a></li>
+            <li><a href="admin_page.php?page=analytics">Analytics</a></li>
             <li><a href="../../Controllers/settingsIndexController.php?role=admin">Profile</a></li>
             <li><a href="../../Controllers/logoutController.php">Logout</a></li>
         </ul>
@@ -66,9 +66,15 @@
                                     <legend>Travel Classification</legend>
                                     <p>Add / Edit Category</p>
                                     <!--Form-->
-                                    <form action="../../Controllers/categoriesController.php" onsubmit="return checkCategory(this);" novalidate>
+                                    <form action="../../Controllers/categoriesController.php" method="post" onsubmit="return checkCategory(this);" novalidate>
+                                        <input type="hidden" name="edit_index" id="categoryIndex" value="-1">
                                         <label for="category_name">Category Name</label>
-                                        <span id="error1" class="error"></span>
+                                        <span id="error1" class="error"><?php
+                                            if (isset($_SESSION["categoryErrMsg"])) {
+                                                echo $_SESSION["categoryErrMsg"];
+                                                unset($_SESSION["categoryErrMsg"]);
+                                            }
+                                        ?></span>
                                         <input type="text" id="category_name" name="category_name"
                                             placeholder="Enter category name">
 
@@ -83,14 +89,25 @@
                                     <legend>Travel Locations</legend>
                                     <p>Add / Edit Destination</p>
                                     <!--Form-->
-                                    <form action="../../Controllers/categoriesController.php" onsubmit="return checkDestination(this);" novalidate>
+                                    <form action="../../Controllers/categoriesController.php" method="post" onsubmit="return checkDestination(this);" novalidate>
+                                        <input type="hidden" name="edit_index" id="destinationIndex" value="-1">
                                         <label for="destination_name">Destination Name</label>
-                                        <span id="error2" class="error"></span>
+                                        <span id="error2" class="error"><?php
+                                            if (isset($_SESSION["destinationNameErrMsg"])) {
+                                                echo $_SESSION["destinationNameErrMsg"];
+                                                unset($_SESSION["destinationNameErrMsg"]);
+                                            }
+                                        ?></span>
                                         <input type="text" id="destination_name" name="destination_name"
                                             placeholder="Enter destination name">
 
                                         <label for="country">Country</label>
-                                        <span id="error3" class="error"></span>
+                                        <span id="error3" class="error"><?php
+                                            if (isset($_SESSION["countryErrMsg"])) {
+                                                echo $_SESSION["countryErrMsg"];
+                                                unset($_SESSION["countryErrMsg"]);
+                                            }
+                                        ?></span>
                                         <input type="text" id="country" name="country" placeholder="Enter country">
 
                                         <input type="submit" class="btnfull" value="Save Destination">
@@ -146,6 +163,18 @@
             </tr>
         </table>
     </div>
+
+    <!-- Use the validated values once, after the redirect. -->
+    <?php if (isset($_SESSION["savedCategory"])) { ?>
+        <input type="hidden" id="savedCategory" value="<?php echo htmlspecialchars($_SESSION["savedCategory"]); ?>">
+        <input type="hidden" id="savedIndex" value="<?php echo $_SESSION["savedIndex"]; ?>">
+        <?php unset($_SESSION["savedCategory"], $_SESSION["savedIndex"]); ?>
+    <?php } elseif (isset($_SESSION["savedDestination"])) { ?>
+        <input type="hidden" id="savedDestination" value="<?php echo htmlspecialchars($_SESSION["savedDestination"]); ?>">
+        <input type="hidden" id="savedCountry" value="<?php echo htmlspecialchars($_SESSION["savedCountry"]); ?>">
+        <input type="hidden" id="savedIndex" value="<?php echo $_SESSION["savedIndex"]; ?>">
+        <?php unset($_SESSION["savedDestination"], $_SESSION["savedCountry"], $_SESSION["savedIndex"]); ?>
+    <?php } ?>
 
     <script src="../JS/travel_data.js"></script>
     <script src="../JS/dashboard.js"></script>

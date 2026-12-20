@@ -25,7 +25,7 @@
         <!-- Blue navigation bar -->
         <table id="titlebar">
             <tr>
-                <td><a href="../../Controllers/touristIndexController.php#populartours">Tours</a></td>
+                <td><a href="tourist_dashboard.php?page=search">Tours</a></td>
                 <td><a href="#titlebar" onclick="alert('TravelMate helps you find tours, manage packages and request bookings.'); return false;">About</a></td>
                 <th>
                     <h1><a href="../../Controllers/homeIndexController.php">T</a></h1>
@@ -50,7 +50,7 @@
         <table id="linkstrip">
             <tr>
                 <th>Important Links</th>
-                <td><a href="../../Controllers/touristIndexController.php#populartours">Popular<br>Tours</a></td>
+                <td><a href="tourist_dashboard.php?page=search">Popular<br>Tours</a></td>
                 <td><a href="../../Controllers/registrationIndexController.php">Create<br>Account</a></td>
                 <td><a href="../../Controllers/loginIndexController.php">Traveler<br>Login</a></td>
                 <td><a href="../../Controllers/forgetpasswordIndexController.php">Reset<br>Password</a></td>
@@ -93,7 +93,7 @@
                     </td>
                     <td>
                         <h4>Explore</h4>
-                        <p><a href="../../Controllers/touristIndexController.php#populartours">Popular Tours</a></p>
+                        <p><a href="tourist_dashboard.php?page=search">Popular Tours</a></p>
                     </td>
                 </tr>
             </table>
