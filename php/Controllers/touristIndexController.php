@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/tourist_dashboard.php");
+    header("Location: ../Views/HTML/tourist_dashboard.php");
+    exit;
 ?>

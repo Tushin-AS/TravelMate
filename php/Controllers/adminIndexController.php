@@ -1,3 +1,4 @@
 <?php 
-    header("Location: /php/Views/admin_page.php");
+    header("Location: ../Views/HTML/admin_page.php");
+    exit;
 ?>

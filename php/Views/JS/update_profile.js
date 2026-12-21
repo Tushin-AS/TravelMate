@@ -17,37 +17,37 @@ if (role === "admin") {
     roleName = "Admin";
     initial = "A";
 
-    addProfileLink("Dashboard", "admin_page.html");
-    addProfileLink("Categories", "categories.html");
-    addProfileLink("Analytics", "admin_page.html#performance");
+    addProfileLink("Dashboard", "../../Controllers/adminIndexController.php");
+    addProfileLink("Categories", "../../Controllers/categoriesIndexController.php");
+    addProfileLink("Analytics", "admin_page.php?page=analytics");
 }
 
 else if (role === "manager") {
     roleName = "Agency Manager";
     initial = "M";
 
-    addProfileLink("Dashboard", "manager_dashboard.html");
-    addProfileLink("Manage Packages", "manage_package.html");
-    addProfileLink("Bookings", "manager_dashboard.html#recentbookings");
-    addProfileLink("Assign Guide", "tourguide_dashboard.html?from=manager#assignedschedule");
-    addProfileLink("Reports", "manager_dashboard.html#statstable");
+    addProfileLink("Dashboard", "../../Controllers/managerDashIndexController.php");
+    addProfileLink("Manage Packages", "../../Controllers/manage_packageIndexController.php");
+    addProfileLink("Bookings", "manager_dashboard.php?page=bookings");
+    addProfileLink("Guide Schedule", "../../Controllers/tourguideIndexController.php?from=manager");
+    addProfileLink("Reports", "manager_dashboard.php?page=reports");
 }
 
 else if (role === "guide") {
     roleName = "Tour Guide";
     initial = "G";
 
-    addProfileLink("Dashboard", "tourguide_dashboard.html");
-    addProfileLink("My Schedule", "tourguide_dashboard.html#assignedschedule");
-    addProfileLink("Upload Status", "tourguide_dashboard.html#managetrip");
-    addProfileLink("Guidelines", "tourguide_dashboard.html#guidelines");
+    addProfileLink("Dashboard", "../../Controllers/tourguideIndexController.php");
+    addProfileLink("My Schedule", "tourguide_dashboard.php?page=schedule");
+    addProfileLink("Upload Status", "tourguide_dashboard.php?page=status");
+    addProfileLink("Guidelines", "tourguide_dashboard.php?page=guidelines");
 }
 
 else {
-    addProfileLink("Dashboard", "tourist_dashboard.html");
-    addProfileLink("Search Tours", "tourist_dashboard.html#searchcard");
-    addProfileLink("My Bookings", "tour_booking.html");
-    addProfileLink("Reviews", "review_tourist.html");
+    addProfileLink("Dashboard", "../../Controllers/touristIndexController.php");
+    addProfileLink("Search Tours", "tourist_dashboard.php?page=search");
+    addProfileLink("My Bookings", "../../Controllers/tour_bookingIndexController.php");
+    addProfileLink("Reviews", "../../Controllers/reviewIndexController.php");
 }
 
 document.getElementById("profileLink").href = location.href;

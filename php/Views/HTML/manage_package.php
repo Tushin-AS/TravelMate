@@ -18,17 +18,17 @@
         <div id="dashboardoption">
             <div id="brand">
                 <h1 id="logo">T</h1>
-                <h4 id="logo2">TravelMate</h4>
+                <h4 id="logo2"><a href="../../Controllers/homeIndexController.php">TravelMate</a></h4>
             </div>
 
             <ul id="dashboardlist">
-                <li><a href="../Controllers/managerDashIndexController.php">Dashboard</a></li>
-                <li class="active"><a href="../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
-                <li><a href="../Controllers/managerDashboardIndexController.php#recentbookings">Bookings</a></li>
-                <li><a href="../Controllers/tourGuideDashboardIndexController.php?from=manager#assignedschedule">Assign Guide</a></li>
-                <li><a href="../Controllers/managerDashboardIndexController.php#statstable">Reports</a></li>
-                <li><a href="../Controllers/settingsIndexController.php">Profile</a></li>
-                <li><a href="../Controllers/logoutController.php">Logout</a></li>
+                <li><a href="../../Controllers/managerDashIndexController.php">Dashboard</a></li>
+                <li class="active"><a href="../../Controllers/manage_packageIndexController.php">Manage Packages</a></li>
+                <li><a href="manager_dashboard.php?page=bookings">Bookings</a></li>
+                <li><a href="../../Controllers/tourguideIndexController.php?from=manager">Guide Schedule</a></li>
+                <li><a href="manager_dashboard.php?page=reports">Reports</a></li>
+                <li><a href="../../Controllers/settingsIndexController.php?role=manager">Profile</a></li>
+                <li><a href="../../Controllers/logoutController.php">Logout</a></li>
             </ul>
 
             <div id="sidebaruser">
@@ -64,7 +64,7 @@
                             <legend>Package Management</legend>
                             <p>Add / Edit Package</p>
                             <!--Form-->
-                            <form action="../Controllers/manage_packageController.php" id="packageEntryForm" onsubmit="return checkPackage(this);" novalidate>
+                            <form action="../../Controllers/manage_packageController.php" id="packageEntryForm" onsubmit="return checkPackage(this);" novalidate>
                                 <table id="formtable">
                                     <tr>
                                         <td>

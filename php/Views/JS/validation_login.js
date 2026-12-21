@@ -47,13 +47,13 @@ function validateLogin(form) {
     if (isValid) {
         sessionStorage.setItem("travelmate_email", mail);
         if (mail === "admin@email.com") {
-            window.location.href = "admin_page.html";
+            window.location.href = "../../Controllers/adminIndexController.php";
         } else if (mail === "manager@email.com") {
-            window.location.href = "manager_dashboard.html";
+            window.location.href = "../../Controllers/managerDashIndexController.php";
         } else if (mail === "guide@email.com") {
-            window.location.href = "tourguide_dashboard.html";
+            window.location.href = "../../Controllers/tourguideIndexController.php";
         } else {
-            window.location.href = "tourist_dashboard.html";
+            window.location.href = "../../Controllers/touristIndexController.php";
         }
     }
 

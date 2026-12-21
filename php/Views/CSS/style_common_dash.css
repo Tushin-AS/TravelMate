@@ -19,7 +19,6 @@ a {
     color: inherit;
 }
 
-/* Shared round avatar */
 .avatar {
     width: 38px;
     height: 38px;
@@ -182,7 +181,6 @@ a {
     background-color: #f1f5f9;
 }
 
-/* ---------- 3. Main content ---------- */
 #maincontent {
     grid-row: 2 / 3;
     grid-column: 2 / 3;
@@ -190,6 +188,11 @@ a {
     max-width: 900px;
     margin: 0 auto;
     padding: 24px 32px;
+}
+
+#recentbookings, #statstable, #assignedschedule, #managetrip,
+#guidelines, #performance, #searchcard {
+    scroll-margin-top: 150px;
 }
 
 #layouttable {
@@ -231,7 +234,6 @@ fieldset > p {
     margin-bottom: 16px;
 }
 
-/* "View All" link on a card */
 .viewall {
     position: absolute;
     top: 26px;
@@ -245,7 +247,6 @@ fieldset > p {
     text-decoration: underline;
 }
 
-/* Forms inside cards */
 label {
     display: block;
     font-size: 10px;
@@ -290,7 +291,6 @@ select:focus {
     border-color: #0d9488;
 }
 
-/* Buttons (dark navy by default) */
 input[type="submit"],
 #actionbuttons input,
 #addnotebtn {
@@ -425,7 +425,6 @@ input.btnfull {
     color: #b91c1c;
 }
 
-/* Stat cards row (Manager and Admin pages) */
 #statstable {
     table-layout: fixed;
     border-collapse: separate;

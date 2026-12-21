@@ -1,3 +1,4 @@
 <?php 
-    header("Location: ../php/Views/manager_dashboard.php");
+    header("Location: ../Views/HTML/manager_dashboard.php");
+    exit;
 ?>
