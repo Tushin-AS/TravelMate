@@ -6,7 +6,6 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     exit;
 }
 
-// The current demo login uses JavaScript.
 if (isset($_SESSION["role"]) && $_SESSION["role"] != "admin") {
     header("Location: loginIndexController.php");
     exit;
@@ -27,7 +26,6 @@ if (!is_string($index) || !preg_match('/^(-1|[0-9]+)$/D', $index)) {
     exit;
 }
 
-// Save Category
 if (isset($_POST["category_name"])) {
     $category = "";
     if (is_string($_POST["category_name"])) {
@@ -49,7 +47,6 @@ if (isset($_POST["category_name"])) {
     }
 }
 
-// Save Destination
 elseif (isset($_POST["destination_name"]) || isset($_POST["country"])) {
     $destination = "";
     $country = "";

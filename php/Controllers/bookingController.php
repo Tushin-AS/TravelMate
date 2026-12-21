@@ -1,6 +1,6 @@
 <?php 
 
-require "/php/Models/Tour.php";
+require_once "/php/Models/Tour.php";
 
 session_start();
 $_SESSION['packageErrMsg'] = "";
@@ -25,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
 	$isValid = true;
 
-	// Check Package
 	if (empty($package)) {
 		$_SESSION['packageErrMsg'] = "Please choose a tour package.";
 		$isValid = false;
@@ -34,12 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		$_SESSION['packageErrMsg'] = "Please select a valid package.";
 		$isValid = false;
 	}
-	elseif (!tourExists((int)$package)) {
+	elseif (!tourExists()) {
 		$_SESSION['packageErrMsg'] = "Please select a valid package.";
 		$isValid = false;
 	}
 
-	// Check Travel Date
 	if (empty($travel_date)) {
 		$_SESSION['dateErrMsg'] = "Travel date is required.";
 		$isValid = false;
@@ -60,7 +58,6 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		}
 	}
 
-	// Check Number of Tourists
 	if ($tourist_count === "") {
 		$_SESSION['touristCountErrMsg'] = "Number of tourists is required.";
 		$isValid = false;
@@ -78,8 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		$isValid = false;
 	}
 
-	// Check duplicate booking for the same package and date
-	if ($isValid && bookingExists($_SESSION['username'], (int)$package, $travel_date)) {
+	if ($isValid && bookingExists()) {
 		$_SESSION['globalErrMsg'] = "You already have a booking for this package on this date.";
 		$isValid = false;
 	}
@@ -88,7 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 		header("Location: tour_bookingIndexController.php#bookcard");
 	}
 	else {
-		$isBooked = createBooking($_SESSION['username'], (int)$package, $travel_date, (int)$tourist_count);
+		$isBooked = createBooking();
 		if ($isBooked) {
 			$_SESSION['successMsg'] = "Booking request sent. Status: Pending.";
 			header("Location: tour_bookingIndexController.php");
